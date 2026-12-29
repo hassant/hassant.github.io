@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkhassant_blog=self.webpackChunkhassant_blog||[]).push([["1833"],{55513(s){s.exports=JSON.parse('{"title":"Recent posts","items":[]}')}}]);

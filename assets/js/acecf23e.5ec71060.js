@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkhassant_blog=self.webpackChunkhassant_blog||[]).push([["3220"],{1912(s){s.exports=JSON.parse('{"blogBasePath":"/","blogTitle":"One Bit Off","authorsListPath":"/authors"}')}}]);

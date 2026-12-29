@@ -1,0 +1,968 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="rss.xsl"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>One Bit Off</title>
+        <link>https://hassant.github.io</link>
+        <description>Experiments with AI agents, cloud and developer tools.</description>
+        <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>en</language>
+        <item>
+            <title><![CDATA[The Last Test Is Whether I Can Leave the Room]]></title>
+            <link>https://hassant.github.io/without-the-person-who-built-it</link>
+            <guid>https://hassant.github.io/without-the-person-who-built-it</guid>
+            <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I’d test a handover by giving the next operator a problem to solve without my help. At our fictional film club, that means finding a bad caption listing, correcting it and explaining what’s still uncertain before the doors open.]]></description>
+            <content:encoded><![CDATA[<p>I’d test a handover by giving the next operator a problem to solve without my help. At our fictional film club, that means finding a bad caption listing, correcting it and explaining what’s still uncertain before the doors open.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · From a check to a service · 4 of 4 · <a class="" href="https://hassant.github.io/queued-is-not-visible">Checking what a ticket buyer sees</a></em></p>
+<p>I can make a demonstration look wonderfully smooth. I know which menu to open. I know which warning is harmless. I know that the two screenings with almost identical names use different cuts.</p>
+<p>If I stand behind the next person and supply those details, the demonstration tells me something about my memory. It tells me very little about the handover.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-saturday-rehearsal">A Saturday rehearsal<a href="https://hassant.github.io/without-the-person-who-built-it#a-saturday-rehearsal" class="hash-link" aria-label="Direct link to A Saturday rehearsal" title="Direct link to A Saturday rehearsal" translate="no">​</a></h2>
+<p>I’d set this up on a practice programme, with no real bookings. Give a volunteer the short guide and a report that the matinee is advertising the wrong captions. Then leave the room.</p>
+<p>The guide has to help them answer four questions:</p>
+<ol>
+<li class=""><strong>Which screening?</strong> Find the exact venue, session and cut. The title alone won’t do.</li>
+<li class=""><strong>Can I act?</strong> If the volunteer can’t change the listing, who can? Passing the case to the right person can be the correct outcome.</li>
+<li class=""><strong>Did it work?</strong> Check the buyer’s view. Make sure the evening session was left alone.</li>
+<li class=""><strong>What’s still open?</strong> Correcting the listing doesn’t produce the missing captions. Someone still owns that problem.</li>
+</ol>
+<p>I’d run it twice. In the second version, take away the volunteer’s editing permission. A guide that only works for an administrator has a fairly small audience.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-id-write-down-afterwards">What I’d write down afterwards<a href="https://hassant.github.io/without-the-person-who-built-it#what-id-write-down-afterwards" class="hash-link" aria-label="Direct link to What I’d write down afterwards" title="Direct link to What I’d write down afterwards" translate="no">​</a></h2>
+<p>Every time the volunteer needs a hint, put the question next to the step where they got stuck. “Which of these two matinees?” suggests a better label. “Who can change this?” suggests a missing decision about responsibility. Adding another screenshot won’t settle it.</p>
+<p>A rehearsal like this can expose a gap. It can’t establish that somebody has agreed to cover Saturday nights, or that a real venue is ready.</p>
+<p>That’s how my definition of the offering changes over the course of this series. I start with a check I can perform. I finish with a decision someone else can make, a way to verify it, and a clear place to take the exceptions. That’s the part worth handing over.</p>]]></content:encoded>
+            <category>experiments</category>
+            <category>testing</category>
+        </item>
+        <item>
+            <title><![CDATA[AmpBull: Close the Lid, Keep the Job Running]]></title>
+            <link>https://hassant.github.io/ampbull</link>
+            <guid>https://hassant.github.io/ampbull</guid>
+            <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[AmpBull is a Mac menu bar app that can keep a plugged-in MacBook working with the lid shut and no external display. In my test, macOS recorded sleep 5.1 seconds after the switch to battery.]]></description>
+            <content:encoded><![CDATA[<p>AmpBull is a Mac menu bar app that can keep a plugged-in MacBook working with the lid shut and no external display. In my test, macOS recorded sleep 5.1 seconds after the switch to battery.</p>
+<!-- -->
+<p>I built <a href="https://github.com/hassant/ampbull" target="_blank" rel="noopener noreferrer" class=""><strong>AmpBull</strong></a> because I wanted to close my laptop at the end of the day and let a job finish. No half-open MacBook on the desk. No switch I'd have to remember to turn off the next morning.</p>
+<p>The part I spent time on was deciding when it should let go.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-battery-at-80">The battery at 80%<a href="https://hassant.github.io/ampbull#the-battery-at-80" class="hash-link" aria-label="Direct link to The battery at 80%" title="Direct link to The battery at 80%" translate="no">​</a></h2>
+<p>Suppose the Mac is plugged in and macOS has paused charging at 80%. Is it running on battery?</p>
+<p>Not necessarily. The adapter can be powering the whole computer while macOS holds the battery at 80%. If I'd used <em>is the battery charging?</em> as the switch, the Mac could go to sleep halfway through the job with the cable still in.</p>
+<p>AmpBull asks a different question: <strong>what's powering the Mac right now?</strong></p>
+<ul>
+<li class=""><strong>External power:</strong> in Automatic mode, AmpBull can keep the Mac awake with the lid closed.</li>
+<li class=""><strong>Battery:</strong> it releases its hold. If the lid is already closed, it checks again before asking macOS to sleep.</li>
+<li class=""><strong>Serious or critical heat:</strong> it releases its hold, even on external power. It doesn't force a plugged-in Mac to sleep.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-the-bull-in-the-menu-bar-is-telling-you">What the bull in the menu bar is telling you<a href="https://hassant.github.io/ampbull#what-the-bull-in-the-menu-bar-is-telling-you" class="hash-link" aria-label="Direct link to What the bull in the menu bar is telling you" title="Direct link to What the bull in the menu bar is telling you" translate="no">​</a></h2>
+<p><strong>Automatic is a setting. Keeping Mac awake is an action.</strong> I can leave Automatic selected while the app lets go of the Mac on battery power.</p>
+<p>The background service uses IOKit to check the power source. It also needs a readable lid state and sleep setting, and a normal or fair thermal reading. If it can't establish those conditions, it won't keep the Mac awake.</p>
+<p>The sleep setting is system-wide. AmpBull won't take over an existing hold. On unplug it checks that both the saved setting and the live setting are clear before asking a closed Mac to sleep. Another app can still keep the machine awake.</p>
+<!-- -->
+<p>Neither branch tells me the machine is already asleep. If you prefer the terminal, <code>ampbull status</code> shows the mode, power source, lid, thermal state and whether AmpBull owns the hold.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-do-you-test-it-with-the-lid-shut">How do you test it with the lid shut?<a href="https://hassant.github.io/ampbull#how-do-you-test-it-with-the-lid-shut" class="hash-link" aria-label="Direct link to How do you test it with the lid shut?" title="Direct link to How do you test it with the lid shut?" translate="no">​</a></h2>
+<p>Looking at the menu bar would rather defeat the point.</p>
+<p>The day after <a href="https://github.com/hassant/ampbull/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="">the first release</a>, I tried version 1.0.1, build 3, on my MacBook. I locked the screen, closed the lid and checked from a second device. The Mac was still reachable on external power, with no external display attached.</p>
+<p>Then I pulled the plug.</p>
+<p>Losing the connection wouldn't prove the Mac had gone to sleep. I checked <code>pmset -g log</code> after opening the lid. <strong>5.1 seconds after the switch to battery, macOS recorded sleep.</strong> The Mac briefly woke for background work, went back to sleep, then woke when I opened the lid. I recorded the sequence in the <a href="https://github.com/hassant/ampbull/blob/main/docs/technical.md" target="_blank" rel="noopener noreferrer" class="">hardware test notes</a>.</p>
+<p>That's one unplug test on one Mac. It doesn't tell me how quickly yours will sleep, or how the heat protection will behave under load. It did tell me something the menu bar couldn't: what happened <em>after</em> I closed the lid.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="before-you-close-yours">Before you close yours<a href="https://hassant.github.io/ampbull#before-you-close-yours" class="hash-link" aria-label="Direct link to Before you close yours" title="Direct link to Before you close yours" translate="no">​</a></h2>
+<p>Keep the Mac on a ventilated desk. AmpBull doesn't lock it for you. Press <strong>Control + Command + Q</strong> and wait for the lock screen before closing the lid.</p>
+<p>Before packing up, choose <strong>Allow Normal Sleep</strong> and wait for <strong>Sleep allowed</strong>. That means AmpBull has let go, not that the Mac is asleep. <strong>Never put an awake MacBook in a bag.</strong></p>
+<p>AmpBull is <a href="https://github.com/hassant/ampbull/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="">source-available</a>, free for personal use and for use within your organisation. You can fork it on GitHub. Selling or otherwise redistributing copies requires written permission.</p>
+<p>The <a href="https://github.com/hassant/ampbull/blob/main/docs/install.md" target="_blank" rel="noopener noreferrer" class="">installation guide</a> lists Apple silicon and Intel Macs running macOS 13 or later. That’s the stated support range, not a list of machines I tested. You'll need administrator access. <a href="https://github.com/hassant/ampbull/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer" class="">Version 1.0.2</a> includes a prebuilt download, but it isn't signed with an Apple Developer ID. The guide explains how to verify the download or build it yourself.</p>]]></content:encoded>
+            <category>macos</category>
+            <category>devtools</category>
+            <category>experiments</category>
+        </item>
+        <item>
+            <title><![CDATA[The Update Was Accepted. What Can the Ticket Buyer See?]]></title>
+            <link>https://hassant.github.io/queued-is-not-visible</link>
+            <guid>https://hassant.github.io/queued-is-not-visible</guid>
+            <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[The club removes a caption claim from a screening. Its admin page says the update was accepted. The ticket page still shows the badge. Which screen would you use to decide whether the job is done?]]></description>
+            <content:encoded><![CDATA[<p>The club removes a caption claim from a screening. Its admin page says the update was accepted. The ticket page still shows the badge. Which screen would you use to decide whether the job is done?</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · From a check to a service · 3 of 4 · <a class="" href="https://hassant.github.io/what-exactly-did-you-approve">What an approval covers</a></em></p>
+<p>I’d start by writing down what the person who requested the change expects to be true. In this case:</p>
+<blockquote>
+<p>A buyer who opens the Saturday matinee should no longer see the caption badge. The evening screening should keep its badge.</p>
+</blockquote>
+<p>That second sentence is there for a reason. A change that removes every badge on the site would pass the first test.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="follow-the-change-out-of-the-admin-screen">Follow the change out of the admin screen<a href="https://hassant.github.io/queued-is-not-visible#follow-the-change-out-of-the-admin-screen" class="hash-link" aria-label="Direct link to Follow the change out of the admin screen" title="Direct link to Follow the change out of the admin screen" translate="no">​</a></h2>
+<p>Suppose the publishing service replies with <code>202 Accepted</code>. <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3" target="_blank" rel="noopener noreferrer" class="">That status</a> says processing was accepted, not that it finished. The service might still have to rebuild the programme. A cached copy might outlive the rebuild.</p>
+<!-- -->
+<p>The useful check goes through the buyer’s entrance. It reads the public programme, finds both screenings by their identifiers and compares what appears with the expected pair of results. Asking the publishing worker to repeat its own success message adds no new information.</p>
+<p>That changes what I’d offer the club. Instead of handing over a receipt for a publishing job, I can hand over the two observations, when I made them and which promise each one checks.</p>
+<p>If the club allows two minutes for an update, a mismatch at ten seconds is a reason to check again. A mismatch after two minutes is a missed target. An unavailable page leaves the badge question unanswered and gives me a separate availability problem.</p>
+<p><strong>Keep the status of the work separate from the outcome somebody observed.</strong></p>
+<p>There’s a limit to that observation too. I’ve checked the programme a buyer can see. I haven’t proved anything about the projector. The person responsible for the screening still has a job to do.</p>]]></content:encoded>
+            <category>testing</category>
+            <category>experiments</category>
+        </item>
+        <item>
+            <title><![CDATA[Keep the Failure That Disappeared]]></title>
+            <link>https://hassant.github.io/keep-the-failure</link>
+            <guid>https://hassant.github.io/keep-the-failure</guid>
+            <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[An AI assistant drafts three exhibition labels. All three go to print with the right dates. If I only inspect the finished labels, I miss the fact that an editor corrected the same mistake three times.]]></description>
+            <content:encoded><![CDATA[<p>An AI assistant drafts three exhibition labels. All three go to print with the right dates. If I only inspect the finished labels, I miss the fact that an editor corrected the same mistake three times.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · A fair test · 4 of 4 · <a class="" href="https://hassant.github.io/a-faster-run-a-longer-job">Counting the cleanup</a></em></p>
+<p>Here’s a fictional example of the kind of correction I’d want to keep.</p>
+<p>The source card says “plate made 1910, print made 1964”. The draft says “printed in 1910”. An editor fixes it. Two more labels come back with the date of the plate instead of the date of the print.</p>
+<p>The easy lesson would be <em>pick the later year</em>. It even works on all three examples.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="find-the-example-that-breaks-the-fix">Find the example that breaks the fix<a href="https://hassant.github.io/keep-the-failure#find-the-example-that-breaks-the-fix" class="hash-link" aria-label="Direct link to Find the example that breaks the fix" title="Direct link to Find the example that breaks the fix" translate="no">​</a></h2>
+<table><thead><tr><th>Source card</th><th>Question</th><th>Expected answer</th></tr></thead><tbody><tr><td>Plate 1910, print 1964</td><td>When was it printed?</td><td>1964</td></tr><tr><td>Print 1964, acquired 1982</td><td>When was it printed?</td><td>1964</td></tr><tr><td>Plate 1910, acquired 1982</td><td>When was it printed?</td><td>Unknown</td></tr></tbody></table>
+<p>The second row breaks the “later year” shortcut. The third stops a different shortcut: always return a year if the card contains one.</p>
+<p>The rule worth keeping is <strong>match the date to the event being asked about</strong>. Once I have that, I can build a small regression test: a check I run again after the next change to make sure the mistake hasn’t returned.</p>
+<!-- -->
+<p>I’d keep the made-up cards in that test, rather than a pile of original submissions. They’re easier to read and they make the reason for each case obvious.</p>
+<p>There’s still a judgement call. Two wrong dates can come from very different mistakes. One writer picked the wrong event. Another read a smudged digit. A check for one won’t catch the other.</p>
+<p>The useful thing to carry forward from a successful job is sometimes the ten seconds where a person stopped and said, “Hang on. Which date?”</p>]]></content:encoded>
+            <category>testing</category>
+            <category>experiments</category>
+            <category>ai-agents</category>
+        </item>
+        <item>
+            <title><![CDATA[A Slide Is Also a URL]]></title>
+            <link>https://hassant.github.io/a-slide-is-also-a-url</link>
+            <guid>https://hassant.github.io/a-slide-is-also-a-url</guid>
+            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A link to the last step of a slide could open the right slide and still leave half the diagram invisible. I changed the player to finish the entrance animations when someone opens a direct link.]]></description>
+            <content:encoded><![CDATA[<p>A link to the last step of a slide could open the right slide and still leave half the diagram invisible. I changed the player to finish the entrance animations when someone opens a direct link.</p>
+<!-- -->
+<p>Try it. <a href="https://hassant.github.io/presentations/the-meaning-layer/#/prompt-era/5" target="_blank" rel="noopener noreferrer" class="">Open <em>From prompts to loops</em> at the last reveal</a>. Don't press anything.</p>
+<p>I want you to see the finished diagram. In the room, I'd build it up a piece at a time, much as I did in <a class="" href="https://hassant.github.io/agent-engineering-stack">the original post about the engineering stack</a>. But you haven't been in the room. You haven't pressed Next even once. Why should the diagram depend on you having done that?</p>
+<p>The awkward bit was that the player could be on the right slide, at the right step, while an element was still waiting for its entrance animation to finish. An assertion on the slide number would happily pass.</p>
+<p>A <em>reveal</em> is one step in building up the slide. In <code>#/prompt-era/5</code>, <code>prompt-era</code> selects the slide and <code>5</code> selects the step. <strong>Selecting the step doesn’t finish its animations.</strong></p>
+<!-- -->
+<p>On a direct jump the player calls <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/getAnimations" target="_blank" rel="noopener noreferrer" class=""><code>getAnimations()</code></a> on the slide with <code>subtree: true</code>. That includes transitions on its children. It skips effects whose iteration count is <code>Infinity</code> and calls <a href="https://developer.mozilla.org/en-US/docs/Web/API/Animation/finish" target="_blank" rel="noopener noreferrer" class=""><code>finish()</code></a> on the finite animations. The ambient loops keep running. Stepping through the talk still gets the build-up.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="two-pictures-of-the-same-slide">Two pictures of the same slide<a href="https://hassant.github.io/a-slide-is-also-a-url#two-pictures-of-the-same-slide" class="hash-link" aria-label="Direct link to Two pictures of the same slide" title="Direct link to Two pictures of the same slide" translate="no">​</a></h2>
+<p>For each slide I opened a direct link to its last reveal in headless Chrome. I captured it twice: once with motion enabled, once with reduced motion. The screenshot mode I used didn't advance CSS animations the way a live presentation would. For once, that was handy.</p>
+<p>I masked the bits meant to keep moving, ignored the controls and allowed a pixel of leeway for text rendering. <strong>All 74 pairs matched</strong> under those rules.</p>
+<p>That comparison checked whether the two modes agreed. Both pictures could still be missing the same sentence. That’s why I’d keep the read-through. But next time somebody sends me a deck to test, I’m going to start in the middle.</p>]]></content:encoded>
+            <category>experiments</category>
+            <category>testing</category>
+            <category>presentations</category>
+        </item>
+        <item>
+            <title><![CDATA[The Approval Was Right. The Film Changed.]]></title>
+            <link>https://hassant.github.io/what-exactly-did-you-approve</link>
+            <guid>https://hassant.github.io/what-exactly-did-you-approve</guid>
+            <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[The volunteer checked the captions against the right film. Then the club switched to a shorter cut. A green tick beside the film title now tells a true story about the wrong screening.]]></description>
+            <content:encoded><![CDATA[<p>The volunteer checked the captions against the right film. Then the club switched to a shorter cut. A green tick beside the film title now tells a true story about the wrong screening.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · From a check to a service · 2 of 4 · <a class="" href="https://hassant.github.io/one-promise-two-doors">What the badge means</a></em></p>
+<p>At the film club, I’d like a correction to a spelling mistake in the synopsis to take thirty seconds. I’d also like a change to the cut to stop the club advertising captions until someone checks them again.</p>
+<p>Treating every edit the same gives me two bad options. Keep every approval and a material change slips through. Clear every approval and the team has to watch the film again because somebody fixed a comma.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-did-the-person-actually-check">What did the person actually check?<a href="https://hassant.github.io/what-exactly-did-you-approve#what-did-the-person-actually-check" class="hash-link" aria-label="Direct link to What did the person actually check?" title="Direct link to What did the person actually check?" translate="no">​</a></h2>
+<p>For the caption decision, I’d record three things together: the cut, the revision of the captions and the playback setup. That’s the scope of the decision. A poster or synopsis may have its own checks, but neither affects caption timing.</p>
+<!-- -->
+<p>One detail matters when two people are working at once. A volunteer can open the old record, watch the film, and click Approve after someone else has already changed the screening.</p>
+<p><strong>Compare the reviewed version with the current version when saving the decision.</strong> Checking only when the reviewer opened the page leaves a gap.</p>
+<p>On the web, <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1" target="_blank" rel="noopener noreferrer" class="">HTTP’s <code>If-Match</code> condition</a> is one way to reject a stale edit. It can tell me the record changed. It can’t decide which changes matter to the club. I still have to define that.</p>
+<p>I’d keep the original approval in the history. The volunteer did the right work. It just doesn’t answer tonight’s question any more.</p>]]></content:encoded>
+            <category>governance</category>
+            <category>testing</category>
+        </item>
+        <item>
+            <title><![CDATA[Would You Put ‘Captioned’ on the Programme?]]></title>
+            <link>https://hassant.github.io/one-promise-two-doors</link>
+            <guid>https://hassant.github.io/one-promise-two-doors</guid>
+            <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A film club can add a screening through a form or import it from a spreadsheet. If the same screening gets a “captioned” badge through one route and not the other, the club has two different definitions of a promise.]]></description>
+            <content:encoded><![CDATA[<p>A film club can add a screening through a form or import it from a spreadsheet. If the same screening gets a “captioned” badge through one route and not the other, the club has two different definitions of a promise.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · From a check to a service · 1 of 4</em></p>
+<p>The part of building an offering that interests me most is the point where somebody else has to make a judgement I’ve been making myself.</p>
+<p>I’ll use a fictional film club throughout this series. It’s a small enough example to see the whole problem, and the consequence is real enough to care about. Someone may buy a ticket because of that badge.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-first-version-sounds-obvious">The first version sounds obvious<a href="https://hassant.github.io/one-promise-two-doors#the-first-version-sounds-obvious" class="hash-link" aria-label="Direct link to The first version sounds obvious" title="Direct link to The first version sounds obvious" translate="no">​</a></h2>
+<p>“Check that the film has captions.”</p>
+<p>The volunteer entering a screening can see a caption file attached to the film. The person importing the spreadsheet can see a column marked <code>Yes</code>. Both have a reason to tick the box.</p>
+<p>Then someone asks which cut we’re showing. The festival cut is four minutes shorter. The captions were checked against the theatrical cut.</p>
+<p>Suddenly I know what the first version left out.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="write-down-the-awkward-cases-first">Write down the awkward cases first<a href="https://hassant.github.io/one-promise-two-doors#write-down-the-awkward-cases-first" class="hash-link" aria-label="Direct link to Write down the awkward cases first" title="Direct link to Write down the awkward cases first" translate="no">​</a></h2>
+<p>For this club, assume a volunteer has to check the captions against the actual cut and confirm the venue can display them. I’d try three examples through both routes.</p>
+<table><thead><tr><th>Evidence</th><th>What the listing should do</th></tr></thead><tbody><tr><td>Correct cut and venue checked</td><td>Show the badge</td></tr><tr><td>Captions belong to another cut</td><td>Withhold it and explain the mismatch</td></tr><tr><td>Spreadsheet says yes, no check recorded</td><td>Ask for the missing check</td></tr></tbody></table>
+<!-- -->
+<p><strong>Unknown and known-wrong need different next steps.</strong> One volunteer needs to find the check. The other needs to find the right captions.</p>
+<p>This is the first piece I’d package for someone else to use: the decision, the evidence it needs and a handful of examples with agreed answers. I can change the form next week. Those examples will tell me if I accidentally changed what the club promises.</p>]]></content:encoded>
+            <category>experiments</category>
+            <category>architecture</category>
+        </item>
+        <item>
+            <title><![CDATA[The Last Frame That Fixed the Runners Broke the Clock]]></title>
+            <link>https://hassant.github.io/runners-and-clocks</link>
+            <guid>https://hassant.github.io/runners-and-clocks</guid>
+            <pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I gave a video model the same drawing for the first and last frames. In the running shot the camera stopped chasing the runners. In the clock shot the minute hand stopped moving.]]></description>
+            <content:encoded><![CDATA[<p>I gave a video model the same drawing for the first and last frames. In the running shot the camera stopped chasing the runners. In the clock shot the minute hand stopped moving.</p>
+<!-- -->
+<p>I'd been turning still drawings into short animations on my Mac. Three shots kept giving me trouble: running legs tangled up, an elephant grew a second ear flap, and a clock moved the wrong hand. I put those three into a test, plus a drawing of a poet that had worked before.</p>
+<p>Here are two of the setups I compared without specifying the last frame. I used the same four stills and prompts, five seconds per clip, and set the random seed to 7 in both. That fixed a starting point for reruns within each setup. It didn't give different models identical noise.</p>
+<p>I looked at eight frames per clip, with extra frames and measurements to check the action, drawing and camera. The last column is a judgement about these four shots: would I use the clip in the finished piece?</p>
+<table><thead><tr><th>Setup</th><th>Output</th><th style="text-align:right">Shots I'd use</th></tr></thead><tbody><tr><td>LTX-2.5 distilled</td><td>704 × 1280, 24 fps</td><td style="text-align:right">0 of 4</td></tr><tr><td>Wan 2.2 I2V-A14B</td><td>480 × 848, 16 fps</td><td style="text-align:right">4 of 4</td></tr></tbody></table>
+<p>If you wanted a fair general benchmark, selecting three shots that had already beaten one of the contenders would be a terrible way to start. I wanted to know whether switching would rescue <strong>these drawings</strong>. The setups even used different resolutions and frame rates.</p>
+<p>Then I reran Wan with seed 11. Three of the four still worked. On the running shot the camera started tracking the runners. At 3.6 seconds the track grew new starting lines and what looked like lettering. Nobody had asked for a new track.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-if-i-gave-it-the-ending">What if I gave it the ending?<a href="https://hassant.github.io/runners-and-clocks#what-if-i-gave-it-the-ending" class="hash-link" aria-label="Direct link to What if I gave it the ending?" title="Direct link to What if I gave it the ending?" translate="no">​</a></h2>
+<p>I used ComfyUI's <code>WanFirstLastFrameToVideo</code> node to supply the original drawing at both ends of the clip. On both seeds the camera stayed put and the invented markings disappeared. A stride can finish in the same pose it started in.</p>
+<p>On the clock, the minute hand stayed put. The hour hand swung out and snapped back.</p>
+<p>I’d asked the clock to show time passing and handed it the same time twice.</p>
+<!-- -->
+<p>Matching the ends doesn’t freeze the middle. The hour hand proved that. <strong>A stride can complete a cycle. A clock meant to show a few minutes passing needs a different final drawing.</strong> That’s the difference the two shots exposed, not a general verdict on either model.</p>
+<p>I switched the default to Wan, but the useful decision was much smaller. Before pinning the last frame, ask: <strong>could the first drawing still be true at the end of the shot?</strong></p>]]></content:encoded>
+            <category>experiments</category>
+            <category>video</category>
+            <category>evals</category>
+        </item>
+        <item>
+            <title><![CDATA[Two Workers Can Still Make Forty Requests a Second]]></title>
+            <link>https://hassant.github.io/two-workers-forty-requests</link>
+            <guid>https://hassant.github.io/two-workers-forty-requests</guid>
+            <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Limiting a photo importer to two simultaneous requests sounds conservative. If each request takes 50 milliseconds, those two workers can still start about 40 requests a second.]]></description>
+            <content:encoded><![CDATA[<p>Limiting a photo importer to two simultaneous requests sounds conservative. If each request takes 50 milliseconds, those two workers can still start about 40 requests a second.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · Work in flight · 4 of 4 · <a class="" href="https://hassant.github.io/four-notifications-three-tiles">What the progress bar counts</a></em></p>
+<p>Imagine asking an agent to import a photo library. The service asks me to stay below ten requests a second. I test the importer on a slow connection, see four requests a second and declare victory. Then I run it on a fast connection.</p>
+<p>Assume a full queue, a steady response time and no other overhead. Each worker starts its next photo as soon as the last one finishes.</p>
+<table><thead><tr><th>Time per request</th><th style="text-align:right">Two workers can start roughly</th></tr></thead><tbody><tr><td>500 ms</td><td style="text-align:right">4 per second</td></tr><tr><td>250 ms</td><td style="text-align:right">8 per second</td></tr><tr><td>50 ms</td><td style="text-align:right">40 per second</td></tr></tbody></table>
+<p>Those are arithmetic examples, not a benchmark. The surprise is the direction. Improving the connection can turn a well-behaved client into a noisy one.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="two-controls-two-jobs">Two controls, two jobs<a href="https://hassant.github.io/two-workers-forty-requests#two-controls-two-jobs" class="hash-link" aria-label="Direct link to Two controls, two jobs" title="Direct link to Two controls, two jobs" translate="no">​</a></h2>
+<p><strong>Concurrency</strong> limits how much work is in flight. <strong>Rate</strong> limits how often new work starts. I want a free worker <em>and</em> permission to start at this moment.</p>
+<!-- -->
+<p>For this example, spacing starts 125 milliseconds apart gives me eight a second and a little headroom. Both workers share that clock. Giving each worker its own eight-per-second allowance would put me over again.</p>
+<p>If the service sends <a href="https://www.rfc-editor.org/rfc/rfc6585.html#section-4" target="_blank" rel="noopener noreferrer" class="">HTTP 429</a>, it’s telling me I’ve asked too often. It may include a <code>Retry-After</code> value. I’d respect that pause and ease back in, rather than emptying the waiting queue the instant the pause ends.</p>
+<p>The next chart I’d ask for is requests <strong>started</strong> per second, beside requests still running. The second chart alone can sit politely at two while the first one explains every complaint.</p>]]></content:encoded>
+            <category>software-engineering</category>
+            <category>experiments</category>
+            <category>ai-agents</category>
+        </item>
+        <item>
+            <title><![CDATA[My Mac Heard the Trackpad. The Screen Stayed Black.]]></title>
+            <link>https://hassant.github.io/the-mac-was-awake</link>
+            <guid>https://hassant.github.io/the-mac-was-awake</guid>
+            <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[My MacBook registered a tap on the trackpad while both displays stayed dark. In the 21 seconds I checked, the system log showed no sleep or wake event.]]></description>
+            <content:encoded><![CDATA[<p>My MacBook registered a tap on the trackpad while both displays stayed dark. In the 21 seconds I checked, the system log showed no sleep or wake event.</p>
+<!-- -->
+<p>The original symptom was awkward to describe. The keyboard, mouse and built-in trackpad all seemed to do nothing. The screens came back a few seconds after I pressed the Touch ID button. I saw the problem on the laptop display as well as the external ones.</p>
+<p>On this machine, on mains power, automatic system sleep was already off. I could separate the two things I'd been calling “sleep” with a single command:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">pmset displaysleepnow</span><br></div></code></pre></div></div>
+<p>That puts the displays to sleep immediately. It doesn't ask the computer to sleep. Afterwards I compared the system sleep and wake history from <code>pmset -g log</code> with events from WindowServer, the macOS process that manages windows and displays.</p>
+<p>Here’s the sequence from one controlled run on my Mac.</p>
+<table><thead><tr><th style="text-align:right">Elapsed</th><th>Event</th></tr></thead><tbody><tr><td style="text-align:right">0 s</td><td>Displays off</td></tr><tr><td style="text-align:right">10 s</td><td>WindowServer accepted the trackpad input. The displays were still dark.</td></tr><tr><td style="text-align:right">15 s</td><td>Touch ID / power button activity</td></tr><tr><td style="text-align:right">21 s</td><td>Displays on</td></tr></tbody></table>
+<p>There was no system <code>Sleep</code> or <code>Wake</code> event in that interval.</p>
+<p><strong>Receiving input and lighting the displays are different events.</strong> The Mac registered my tap five seconds before I pressed the button. The button press preceded recovery, but this one run can’t tell me whether it caused it.</p>
+<p>That narrowed the search considerably. Changing the system sleep timer wouldn't explain why a running system accepted a trackpad event and left the displays off. The log didn't tell me which part of the display software was responsible, either.</p>
+<p>I left system sleep alone. I could work around the display problem, but I couldn't honestly call it fixed. For that I'd want to repeat the same test and see the displays come back <strong>before I reached for the button</strong>.</p>]]></content:encoded>
+            <category>experiments</category>
+            <category>debugging</category>
+            <category>macos</category>
+        </item>
+        <item>
+            <title><![CDATA[The Five-Minute Draft That Took Longer Than Writing It]]></title>
+            <link>https://hassant.github.io/a-faster-run-a-longer-job</link>
+            <guid>https://hassant.github.io/a-faster-run-a-longer-job</guid>
+            <pubDate>Mon, 07 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[An assistant produces a catalogue entry in five minutes. The old way took fourteen. Before I call that a nine-minute saving, I want to see when the entry was ready to print.]]></description>
+            <content:encoded><![CDATA[<p>An assistant produces a catalogue entry in five minutes. The old way took fourteen. Before I call that a nine-minute saving, I want to see when the entry was ready to print.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · A fair test · 3 of 4 · <a class="" href="https://hassant.github.io/one-worker-or-two">When two workers help</a></em></p>
+<p>Take one imaginary museum label. It needs the artist’s name, the year, the material and a description short enough to fit the stand. The timer starts when the editor receives the reference card. It stops when somebody signs off on the print copy.</p>
+<p>Here’s a deliberately small set of numbers. Assume the steps happen in sequence and the editor can work on something else while the assistant runs.</p>
+<table><thead><tr><th>Step</th><th style="text-align:right">Editor alone</th><th style="text-align:right">With an assistant</th></tr></thead><tbody><tr><td>Prepare the material</td><td style="text-align:right">2 min</td><td style="text-align:right">3 min</td></tr><tr><td>Write the draft</td><td style="text-align:right">9 min</td><td style="text-align:right">5 min, unattended</td></tr><tr><td>Check and correct it</td><td style="text-align:right">3 min</td><td style="text-align:right">8 min</td></tr><tr><td>Ready to print</td><td style="text-align:right"><strong>14 min</strong></td><td style="text-align:right"><strong>16 min</strong></td></tr></tbody></table>
+<p>Now I can make two statements that sound contradictory. The assisted job finished two minutes later. It also needed three fewer minutes of the editor’s attention: 11 rather than 14.</p>
+<p>Both are true under those assumptions. Which one matters depends on whether I’m short of time before the printer closes or short of editors.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-row-that-usually-goes-missing">The row that usually goes missing<a href="https://hassant.github.io/a-faster-run-a-longer-job#the-row-that-usually-goes-missing" class="hash-link" aria-label="Direct link to The row that usually goes missing" title="Direct link to The row that usually goes missing" translate="no">​</a></h2>
+<p>Suppose the first draft gets the year wrong. The editor corrects the reference, asks for another draft and checks it again. The system may have two completed runs. The museum still has one label.</p>
+<p><strong>Count the accepted item once. Charge the work needed to get it there.</strong> That includes a discarded attempt and any time spent explaining the correction.</p>
+<p>If all I have is the five-minute run time, the human effort column is unknown. Entering zero would turn missing information into the strongest possible argument for the assistant.</p>
+<p>For a fair comparison I’d give both approaches similar labels, vary which one goes first and use the same checklist to accept each result. I’d also keep the difficult labels in the sample. They’re usually the ones I wanted help with in the first place.</p>]]></content:encoded>
+            <category>experiments</category>
+            <category>testing</category>
+        </item>
+        <item>
+            <title><![CDATA[An Empty List Is a Terrible Error Message]]></title>
+            <link>https://hassant.github.io/an-empty-list-is-a-terrible-error-message</link>
+            <guid>https://hassant.github.io/an-empty-list-is-a-terrible-error-message</guid>
+            <pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A failed catalogue lookup and a successful search with no copies were both returning an empty list. The screen said “No copies available” even when the library hadn’t answered.]]></description>
+            <content:encoded><![CDATA[<p>A failed catalogue lookup and a successful search with no copies were both returning an empty list. The screen said “No copies available” even when the library hadn’t answered.</p>
+<!-- -->
+<p>Here's a small example I wrote for this post. Imagine you're checking whether the local library has a copy of a book you can borrow.</p>
+<p>The catalogue returns a list of available copies. Somewhere between the catalogue and the screen, somebody has been helpful:</p>
+<div class="language-python codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-python codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">try</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    copies </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> catalogue</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">available</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">title</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token keyword" style="color:#00009f">except</span><span class="token plain"> TimeoutError</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    copies </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><br></div></code></pre></div></div>
+<p>The screen says <strong>No copies available</strong>. You close the tab.</p>
+<p>That's a remarkably expensive pair of square brackets. By the time the screen gets the list, there's no experiment it can run on that list to work out whether you should try again. The one bit of information that would have changed your next move is gone.</p>
+<p><strong>An empty result is an answer. A timeout leaves the answer unknown.</strong> I changed the check to keep those outcomes separate. In the library example I’d do it while I still know what happened:</p>
+<div class="language-python codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-python codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">def</span><span class="token plain"> </span><span class="token function" style="color:#d73a49">shelf_status</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">catalogue</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> title</span><span class="token punctuation" style="color:#393A34">)</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token keyword" style="color:#00009f">try</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        copies </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> catalogue</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">available</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">title</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token keyword" style="color:#00009f">except</span><span class="token plain"> TimeoutError</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        </span><span class="token keyword" style="color:#00009f">return</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"Couldn't check. Try again."</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token keyword" style="color:#00009f">return</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"Available"</span><span class="token plain"> </span><span class="token keyword" style="color:#00009f">if</span><span class="token plain"> copies </span><span class="token keyword" style="color:#00009f">else</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"No copies available"</span><br></div></code></pre></div></div>
+<p>Why catch <code>TimeoutError</code> rather than <code>Exception</code>? I know what a timeout tells me about the catalogue: nothing. I don't want a programming error in this function to turn into friendly advice to try again.</p>
+<p>I ran the example with a stand-in catalogue, keeping the book the same:</p>
+<table><thead><tr><th>Catalogue behaviour</th><th>What the reader sees</th></tr></thead><tbody><tr><td>Returns one copy</td><td>Available</td></tr><tr><td>Returns an empty list</td><td>No copies available</td></tr><tr><td>Raises <code>TimeoutError</code></td><td>Couldn't check. Try again.</td></tr></tbody></table>
+<p>I also had it raise <code>KeyError</code>. That one came straight through, as it should.</p>
+<p>The next step depends on that distinction. Try a different library if this one has no copies. Try this library again if it didn’t answer. If the program itself failed, I want to hear about it rather than send the reader on a tour of every library in town.</p>]]></content:encoded>
+            <category>experiments</category>
+            <category>software-engineering</category>
+            <category>testing</category>
+        </item>
+        <item>
+            <title><![CDATA[The Progress Bar Said 100%. A Quarter of the Map Was Missing.]]></title>
+            <link>https://hassant.github.io/four-notifications-three-tiles</link>
+            <guid>https://hassant.github.io/four-notifications-three-tiles</guid>
+            <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A map needs four tiles. The renderer sends four completion notices. Count the notices and the job looks finished, even if two of them describe the same tile.]]></description>
+            <content:encoded><![CDATA[<p>A map needs four tiles. The renderer sends four completion notices. Count the notices and the job looks finished, even if two of them describe the same tile.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · Work in flight · 3 of 4 · <a class="" href="https://hassant.github.io/did-the-booking-go-through">When a reply goes missing</a></em></p>
+<p>Here’s a small test you can do with four squares on a piece of paper. Label them north-west, north-east, south-west and south-east. Shade a square when a notice arrives.</p>
+<table><thead><tr><th>Notice</th><th style="text-align:right">Counter</th><th style="text-align:right">Paper map</th></tr></thead><tbody><tr><td>North-west finished</td><td style="text-align:right">25%</td><td style="text-align:right">25%</td></tr><tr><td>North-east finished</td><td style="text-align:right">50%</td><td style="text-align:right">50%</td></tr><tr><td>North-east finished again</td><td style="text-align:right">75%</td><td style="text-align:right">50%</td></tr><tr><td>South-west finished</td><td style="text-align:right">100%</td><td style="text-align:right">75%</td></tr></tbody></table>
+<p>The paper version has a useful property. You can colour in the same square twice, but you can’t fill the hole in the bottom right that way.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-does-the-percentage-count">What does the percentage count?<a href="https://hassant.github.io/four-notifications-three-tiles#what-does-the-percentage-count" class="hash-link" aria-label="Direct link to What does the percentage count?" title="Direct link to What does the percentage count?" translate="no">​</a></h2>
+<p>For this job I’d keep a list of the four expected tile names. Each confirmed tile gets a tick beside its own name. An unexpected name doesn’t earn a tick, and a repeat doesn’t earn a second one.</p>
+<p>That gives me a sensible progress number: <strong>distinct expected tiles completed, divided by expected tiles</strong>. It also gives me something more useful to show the operator: “Waiting for south-east.”</p>
+<p>There’s a wrinkle. Say I start a second render at a higher resolution. A late notice arrives for the south-east tile from the first render.</p>
+<p>It’s the right square on the wrong map.</p>
+<p>Now the identity I care about is the pair <em>render plus tile</em>. The old notice can finish the old job. It can’t finish this one.</p>
+<p>And even four ticks only tell me that the pieces were reported complete. Before offering the download, I’d check that all four files open and fit the requested grid. A perfectly counted set of broken images still makes a terrible map.</p>]]></content:encoded>
+            <category>experiments</category>
+            <category>testing</category>
+        </item>
+        <item>
+            <title><![CDATA[Copilot Told Me to Rename an MCP Server. That Was Half the Fix.]]></title>
+            <link>https://hassant.github.io/the-mcp-error-was-half-right</link>
+            <guid>https://hassant.github.io/the-mcp-error-was-half-right</guid>
+            <pubDate>Sun, 23 Aug 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Copilot CLI rejected a local tool server’s name. Renaming it addressed the error message, but an old startup log showed I also needed to change how the client launched the server.]]></description>
+            <content:encoded><![CDATA[<p>Copilot CLI rejected a local tool server’s name. Renaming it addressed the error message, but an old startup log showed I also needed to change how the client launched the server.</p>
+<!-- -->
+<p>The server used the Model Context Protocol (MCP), which lets an assistant discover and call tools. It had worked before. Now Copilot CLI was complaining about <code>../</code> in the name. The name didn't contain <code>../</code>.</p>
+<p>It did contain dots and a slash. I'd put a registry identifier where that version of the CLI expected a short name made of letters, numbers, underscores or hyphens. The validator suggested a name that would pass. I wanted the one that had actually worked.</p>
+<p>In the old startup logs, <code>desktop-commander</code> had registered <strong>26 tools</strong>. The registry-style name didn't appear once. Next to the working name was the bit I'd have missed if I'd stopped at the error message: <code>"type": "local"</code>.</p>
+<p>The broken entry said <code>stdio</code>. That looked perfectly reasonable. The process <em>did</em> talk over standard input and output.</p>
+<p>Two clients, one program, two different configuration conventions. These are the values for launching a local process in the examples I checked:</p>
+<table><thead><tr><th>Client</th><th><code>type</code> in the configuration file</th></tr></thead><tbody><tr><td><a href="https://code.claude.com/docs/en/mcp#add-mcp-servers-from-json-configuration" target="_blank" rel="noopener noreferrer" class="">Claude Code</a></td><td><code>stdio</code></td></tr><tr><td><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers#editing-the-configuration-file" target="_blank" rel="noopener noreferrer" class="">Copilot CLI</a></td><td><code>local</code></td></tr></tbody></table>
+<p><strong>Launch and transport are different questions.</strong> <code>local</code> tells this client to start a process. <code>stdio</code> describes how the two programs talk over standard input and output. They can use the same transport without sharing a configuration format.</p>
+<p>I restored both the name and the type from the working run. After a change like that, I’d check three things in order:</p>
+<ol>
+<li class="">Did the client accept the configuration?</li>
+<li class="">Did the tool I need appear in the list?</li>
+<li class="">Did a harmless call to that tool return the expected result?</li>
+</ol>
+<p>The 26 tools were evidence from the earlier startup. They gave me a baseline for the second question, not a result for the third.</p>]]></content:encoded>
+            <category>experiments</category>
+            <category>devtools</category>
+            <category>mcp</category>
+        </item>
+        <item>
+            <title><![CDATA[A Human Checkpoint Is Not an AI Safety System]]></title>
+            <link>https://hassant.github.io/human-checkpoint-is-not-a-safety-system</link>
+            <guid>https://hassant.github.io/human-checkpoint-is-not-a-safety-system</guid>
+            <pubDate>Tue, 04 Aug 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A person clicking Approve only reduces risk if they can see the evidence, have time to judge it and can stop the action. I’d test all three before describing a workflow as supervised.]]></description>
+            <content:encoded><![CDATA[<p>A person clicking Approve only reduces risk if they can see the evidence, have time to judge it and can stop the action. I’d test all three before describing a workflow as supervised.</p>
+<!-- -->
+<p>Consider a desk that receives 120 proposed changes an hour. A single reviewer has thirty seconds per change if they do nothing else. If checking the source takes two minutes, the desk can review thirty changes an hour. Ninety are left over.</p>
+<p>Those are illustrative numbers. They’re also an easy capacity calculation to do before building an approval queue.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-does-the-reviewer-get-to-see">What does the reviewer get to see?<a href="https://hassant.github.io/human-checkpoint-is-not-a-safety-system#what-does-the-reviewer-get-to-see" class="hash-link" aria-label="Direct link to What does the reviewer get to see?" title="Direct link to What does the reviewer get to see?" translate="no">​</a></h2>
+<p>Give me a summary that says “routine change, low risk” and a big green button. Now give me the old value, the proposed value, the source and a way to decline. Both screens can produce the same audit entry. Only one gives me much to work with.</p>
+<p><strong>Automation bias</strong> is the tendency to lean on an automated recommendation even when other evidence deserves attention. A long queue of mostly correct suggestions makes it particularly easy to treat the occasional wrong one as routine.</p>
+<p>I’d test that with a rehearsal. Put a plausible but incorrect suggestion into a practice queue. Can the reviewer find the conflicting evidence without asking the assistant that wrote the summary? Can they refuse it? Does that refusal actually prevent the action?</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="oversight-is-a-risk-decision-not-a-ladder">Oversight is a risk decision, not a ladder<a href="https://hassant.github.io/human-checkpoint-is-not-a-safety-system#oversight-is-a-risk-decision-not-a-ladder" class="hash-link" aria-label="Direct link to Oversight is a risk decision, not a ladder" title="Direct link to Oversight is a risk decision, not a ladder" translate="no">​</a></h2>
+<p>I use three descriptions. They describe when a person acts, not a ladder every team should climb.</p>
+<table><thead><tr><th>Role</th><th>When the person acts</th><th>What they need</th></tr></thead><tbody><tr><td>In the loop</td><td>Before a particular action</td><td>See, approve or decline the proposal</td></tr><tr><td>On the loop</td><td>While work is running</td><td>Notice a problem and intervene in time</td></tr><tr><td>Setting the rules</td><td>Before a class of work starts</td><td>Define limits, review failures and change the rules</td></tr></tbody></table>
+<p>For a local draft, reviewing the result later may be enough. For sending it to thousands of people, later is a rather unhelpful time to object.</p>
+<!-- -->
+<p>This is an example of routing work for review. A binding requirement for prior approval still applies even when a change looks easy to undo.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="permission-and-judgement-are-separate">Permission and judgement are separate<a href="https://hassant.github.io/human-checkpoint-is-not-a-safety-system#permission-and-judgement-are-separate" class="hash-link" aria-label="Direct link to Permission and judgement are separate" title="Direct link to Permission and judgement are separate" translate="no">​</a></h2>
+<p>I want answers to two questions before giving an assistant responsibility:</p>
+<ol>
+<li class=""><strong>What can its account reach?</strong> Limit access to the files, records or actions the task requires.</li>
+<li class=""><strong>What can it decide without a person?</strong> Reading a draft and publishing it are different decisions, even if the same application offers both buttons.</li>
+</ol>
+<p>The first is about the permissions available. The second is about the discretion the workflow gives the assistant.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-soon-can-someone-stop-it">How soon can someone stop it?<a href="https://hassant.github.io/human-checkpoint-is-not-a-safety-system#how-soon-can-someone-stop-it" class="hash-link" aria-label="Direct link to How soon can someone stop it?" title="Direct link to How soon can someone stop it?" translate="no">​</a></h2>
+<p>Suppose a job changes one record a second. The dashboard refreshes once a minute. By the time the next screenful appears, another sixty records may have changed. A stop button is only useful if the time to detect and intervene fits the cost of the mistake.</p>
+<p>For that job I’d try a small batch, pause and compare the actual changes with the request. I’d let a person inspect the exceptions before authorising more. If even one wrong change would be unacceptable, a small batch isn’t a substitute for prior review.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-person-needs-teeth">The person needs teeth<a href="https://hassant.github.io/human-checkpoint-is-not-a-safety-system#the-person-needs-teeth" class="hash-link" aria-label="Direct link to The person needs teeth" title="Direct link to The person needs teeth" translate="no">​</a></h2>
+<p>In a rehearsal, I’d give the reviewer a real choice between approving, declining and asking for more information. I’d include a wrong answer, a missing source and a late warning. Then I’d check what happened downstream after each decision.</p>
+<p>If pressing Decline still lets a job proceed, the button is decorative. If asking for evidence always sends the reviewer back to the same summary, the choice is hollow. And if it takes two minutes to do a job that has a thirty-second allowance, the problem is in the design of the queue.</p>
+<p>The number I’d like to see beside the approval rate is <strong>how often a well-founded objection changed what the system did</strong>.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>governance</category>
+            <category>identity</category>
+            <category>responsible-ai</category>
+            <category>security</category>
+        </item>
+        <item>
+            <title><![CDATA[When Software Stopped Being a Recipe]]></title>
+            <link>https://hassant.github.io/when-software-stopped-being-a-recipe</link>
+            <guid>https://hassant.github.io/when-software-stopped-being-a-recipe</guid>
+            <pubDate>Mon, 03 Aug 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I can give a model the same task twice and get two plausible answers that took different routes. To decide whether either one is good enough, I need to know which parts of the result are allowed to vary.]]></description>
+            <content:encoded><![CDATA[<p>I can give a model the same task twice and get two plausible answers that took different routes. To decide whether either one is good enough, I need to know which parts of the result are allowed to vary.</p>
+<!-- -->
+<p>Here’s a small example. Ask an assistant for a two-sentence summary of a timetable change. One answer leads with the new departure time. Another starts with the reason for the delay. I’m happy with either. I’m not happy if one sends me to the wrong station.</p>
+<p>Traditional programs have clocks, networks, randomness and dependencies that change underneath them. Software didn’t suddenly become unpredictable when models came along. What changed for me was how often the <strong>wording and the route to the answer</strong> could both vary on a perfectly good run.</p>
+<!-- -->
+<p>I wouldn’t test this by comparing the answer with a favourite sentence. I’d write down the facts that must survive every variation. Three things changed in my work when I started doing that.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="decide-what-must-stay-true">Decide what must stay true<a href="https://hassant.github.io/when-software-stopped-being-a-recipe#decide-what-must-stay-true" class="hash-link" aria-label="Direct link to Decide what must stay true" title="Direct link to Decide what must stay true" translate="no">​</a></h2>
+<p>Writing a second summary is easy. Agreeing on what both summaries must get right takes more thought.</p>
+<p>I used to think of a prompt as the thing that kicked off the work. Now I think of the specification as the thing that makes the work governable. A useful spec has a goal, boundaries, examples, non-goals, acceptance evidence, and a stopping condition. It says what the agent may touch, what it must not touch, and what would prove the task is complete.</p>
+<p>That sounds like requirements engineering because it is. The difference is that the assistant can use the same brief while it works. An example can become a test, and a limit can become the point where the assistant stops and asks.</p>
+<p>For a change to software, the most useful parts of the brief are often the constraints:</p>
+<ul>
+<li class="">the boundary that prevented a helpful agent from touching the wrong files;</li>
+<li class="">the evidence requirement that stopped a confident summary from standing in for a review;</li>
+<li class="">the budget and stopping condition that turned a runaway loop into a bounded loss;</li>
+<li class="">the decision that still needed someone’s approval.</li>
+</ul>
+<p>Each field felt like paperwork until a run needed it. Then it was the first place I looked.</p>
+<p>I wrote about the same lesson from the autonomy side in <a class="" href="https://hassant.github.io/evidence-picks-the-level">You Don't Pick the Autonomy Level. Your Evidence Does.</a>. The short version is that reach is earned by proof. A larger model, a longer context window, or more agents do not change that.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tests-did-not-disappear">Tests did not disappear<a href="https://hassant.github.io/when-software-stopped-being-a-recipe#tests-did-not-disappear" class="hash-link" aria-label="Direct link to Tests did not disappear" title="Direct link to Tests did not disappear" translate="no">​</a></h2>
+<p>I still use tests for <strong>invariants</strong>: conditions that must hold on every run. For example:</p>
+<ul>
+<li class="">Did the parser reject malformed input?</li>
+<li class="">Did the permission check deny an unauthorized call?</li>
+<li class="">Did the API preserve the contract?</li>
+<li class="">Did the retry stop at the configured limit?</li>
+</ul>
+<p>An <strong>evaluation</strong> looks at how well the system does across a set of examples. It can include tests, human judgement or both. I’d ask:</p>
+<ul>
+<li class="">Did the answer satisfy the user's intent?</li>
+<li class="">Did it stay grounded in the supplied evidence?</li>
+<li class="">Did it choose the right tool?</li>
+<li class="">Did it avoid a known failure mode across a representative set of cases?</li>
+<li class="">How often did quality fall below an acceptable threshold?</li>
+</ul>
+<p><strong>A test can check that a citation exists. Someone still has to check that it supports the claim.</strong> For a timetable, I can compare the station and time with the source automatically. For a summary’s clarity, I’d give a reader a question to answer using just that summary.</p>
+<p>I’ve had <a class="" href="https://hassant.github.io/green-reviewed-still-wrong">passing tests miss a timeout</a> because the stand-in behaved differently from a real pipe. The same problem comes up here. An evaluation full of clear, complete timetables won’t tell me what the assistant does when the station is missing.</p>
+<!-- -->
+<p>If a new summary drops the station more often, I want to know that before I start arguing about style. I’d keep the examples fixed for a comparison and add fresh ones to check how far the result travels.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-i-still-have-to-decide">What I still have to decide<a href="https://hassant.github.io/when-software-stopped-being-a-recipe#what-i-still-have-to-decide" class="hash-link" aria-label="Direct link to What I still have to decide" title="Direct link to What I still have to decide" translate="no">​</a></h2>
+<p>For a single sentence, reading the answer may be quicker than writing a test. For a batch of summaries, the work changes. I’m deciding which mistakes a machine can catch, which cases need a reader and when to stop the batch.</p>
+<p>The <a href="https://survey.stackoverflow.co/2025/ai/" target="_blank" rel="noopener noreferrer" class="">2025 Stack Overflow Developer Survey</a> found that more respondents distrusted the accuracy of AI tools (46%) than trusted it (33%). That measures a view of the tools, not how often a particular tool is right.</p>
+<p>For me, the work still involves:</p>
+<ol>
+<li class="">deciding what deserves delegation;</li>
+<li class="">writing the contract the system has to satisfy;</li>
+<li class="">choosing evidence that does not depend on the agent's own confidence;</li>
+<li class="">designing the rollback before increasing autonomy;</li>
+<li class="">recognizing when a plausible result is still the wrong result.</li>
+</ol>
+<p>The last one is where most of my mistakes have lived.</p>
+<p>In <a class="" href="https://hassant.github.io/certainty-is-the-bug">Certainty Is the Bug</a>, I described a review finding that sounded precise and urgent. It was also wrong about the failure it claimed. Then two of my own fixes were wrong in different ways. The review was useful, the tests were green, and none of that made the claims true until I reproduced them.</p>
+<p>I’d rather review one answer with evidence I can follow than choose the most convincing of ten guesses.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-harness-is-the-product">The harness is the product<a href="https://hassant.github.io/when-software-stopped-being-a-recipe#the-harness-is-the-product" class="hash-link" aria-label="Direct link to The harness is the product" title="Direct link to The harness is the product" translate="no">​</a></h2>
+<p>When I say <em>harness</em>, I mean the software around the model that selects context, offers tools, checks results and decides what happens next. Two products can call the same model and give a reader very different experiences.</p>
+<p>Take an assistant that can move a booking. Drafting a proposed change, reserving a new seat and cancelling the old one are three different actions. I want to know which of those it can do, what it checks between them, and how it reports a half-finished job.</p>
+<p>The choice of model still matters. But if the new seat was never reserved, a more elegant explanation of the old reservation won’t get me on the train.</p>
+<p>I still write a recipe where the steps matter. Where more than one route is fine, I write down what must be true at the end. Then I go looking for the plausible answer that would fool my check.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>evals</category>
+            <category>software-engineering</category>
+            <category>devtools</category>
+        </item>
+        <item>
+            <title><![CDATA[The Booking Timed Out. Do I Have a Seat?]]></title>
+            <link>https://hassant.github.io/did-the-booking-go-through</link>
+            <guid>https://hassant.github.io/did-the-booking-go-through</guid>
+            <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A booking assistant waits ten seconds and gets no reply. It can tell me how long it waited. It can’t tell me whether I have a seat.]]></description>
+            <content:encoded><![CDATA[<p>A booking assistant waits ten seconds and gets no reply. It can tell me how long it waited. It can’t tell me whether I have a seat.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · Work in flight · 2 of 4 · <a class="" href="https://hassant.github.io/two-replies-wrong-plant">Matching replies to questions</a></em></p>
+<p>There are two versions of this story. In one, the request never reaches the box office. In the other, the box office books the seat and the reply gets lost on the way back.</p>
+<p>My screen looks identical in both.</p>
+<!-- -->
+<p>The tempting fix is to try again. For a seating plan, that’s often fine. For a booking, I’ve just asked for another seat.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-intention-two-attempts">One intention, two attempts<a href="https://hassant.github.io/did-the-booking-go-through#one-intention-two-attempts" class="hash-link" aria-label="Direct link to One intention, two attempts" title="Direct link to One intention, two attempts" translate="no">​</a></h2>
+<p>Suppose the box office accepts a booking reference I choose before the first attempt. I use <code>R17</code> for one seat at the matinee. The box office keeps the reference with the reservation and makes sure two simultaneous requests for that reference can’t create two reservations.</p>
+<p>Now I can repeat the same request under the same reference, within the period the box office promises to remember it. If it already succeeded, I get the existing reservation back. That’s the useful property behind <strong>idempotency</strong>: repeating the request has the same intended effect as making it once.</p>
+<p>There are two catches.</p>
+<ol>
+<li class="">A reference in my own log doesn’t make the box office honour it.</li>
+<li class="">A second ticket for a friend is a new intention. Giving it <code>R17</code> would suppress a booking I actually want.</li>
+</ol>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2" target="_blank" rel="noopener noreferrer" class="">HTTP’s retry guidance</a> draws a similar boundary. The caller needs a reason to believe repeating the request is safe, or a way to know it never took effect.</p>
+<p>If the booking service offers neither, I want the assistant to say, “I couldn’t confirm your seat. I haven’t booked another one.” That’s less satisfying than a tick. It also tells me exactly what to check next.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>software-engineering</category>
+        </item>
+        <item>
+            <title><![CDATA[Certainty Is the Bug: A Review, a Guard, and a Docstring That All Lied]]></title>
+            <link>https://hassant.github.io/certainty-is-the-bug</link>
+            <guid>https://hassant.github.io/certainty-is-the-bug</guid>
+            <pubDate>Sun, 05 Jul 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A review predicted a crash I couldn’t reproduce. Two changes I’d made myself also failed to keep their promises. The quickest way to sort them out was to turn each claim into a small example.]]></description>
+            <content:encoded><![CDATA[<p>A review predicted a crash I couldn’t reproduce. Two changes I’d made myself also failed to keep their promises. The quickest way to sort them out was to turn each claim into a small example.</p>
+<!-- -->
+<p>Last time <a class="" href="https://hassant.github.io/green-reviewed-still-wrong">my tests missed a real failure</a>. This time I had the opposite problem: a very convincing description of a failure that didn’t happen.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-crash-that-wasnt">The crash that wasn’t<a href="https://hassant.github.io/certainty-is-the-bug#the-crash-that-wasnt" class="hash-link" aria-label="Direct link to The crash that wasn’t" title="Direct link to The crash that wasn’t" translate="no">​</a></h2>
+<p>One finding said that a reference to a missing source would stop a run. That sounded serious enough to drop what I was doing. Instead I tried the case the reviewer had described.</p>
+<p>The run finished. It marked the reference as unsupported.</p>
+<p>The reviewer had put two different problems in the same bucket. Imagine a librarian looking up a book:</p>
+<table><thead><tr><th>Situation</th><th>What can the librarian conclude?</th></tr></thead><tbody><tr><td>The catalogue opens, but the book is missing</td><td>This reference can’t be confirmed.</td></tr><tr><td>The catalogue itself won’t open</td><td>The lookup couldn’t be performed.</td></tr></tbody></table>
+<p>The example was still worth correcting. The diagnosis changed what I needed to fix. A bad reference in an example and a failure to load the catalogue are very different jobs.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-check-that-worked-in-one-place">The check that worked in one place<a href="https://hassant.github.io/certainty-is-the-bug#the-check-that-worked-in-one-place" class="hash-link" aria-label="Direct link to The check that worked in one place" title="Direct link to The check that worked in one place" translate="no">​</a></h2>
+<p>The next claim was mine. I’d seen a guard reject an invalid input and taken that to mean the operation was protected wherever it was called.</p>
+<p>The missing question was <em>who else can call it?</em> Think of a registration form that checks a date, while a bulk import feeds the same calendar.</p>
+<!-- -->
+<p>That’s the arrangement I want. A friendly check on the form can stay. The shared operation still has to protect its own requirement. I’d submit the same bad date through both routes and check that neither creates an entry.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="my-favourite-word-to-search-for-in-a-review-never">My favourite word to search for in a review: “never”<a href="https://hassant.github.io/certainty-is-the-bug#my-favourite-word-to-search-for-in-a-review-never" class="hash-link" aria-label="Direct link to My favourite word to search for in a review: “never”" title="Direct link to My favourite word to search for in a review: “never”" translate="no">​</a></h2>
+<p>I’d written that a routine produced consistent output and never raised an error. I had evidence for the first half on the inputs I’d tried. The second half was a much bigger claim.</p>
+<p><strong>A consistent result and a guaranteed result are different promises.</strong> A converter can always put the same fields in the same order and still fail when the data contains a circular reference. There’s no last page if every chapter tells you to print the entire book again.</p>
+<p>The repair was to handle the conversion failures I could identify and make the fallback visible. A marker saying “couldn’t record this value” is evidence of a gap, not a complete record. I’d test that marker as carefully as the normal output.</p>
+<p>So the review left me with three questions I still use. Can I reproduce the exact claim? Have I checked each path to the operation? And which inputs does the word “never” include?</p>
+<p>That last one is particularly useful when I’m the person who wrote it.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>code-review</category>
+            <category>security</category>
+            <category>devtools</category>
+        </item>
+        <item>
+            <title><![CDATA[You Don't Pick the Autonomy Level. Your Evidence Does.]]></title>
+            <link>https://hassant.github.io/evidence-picks-the-level</link>
+            <guid>https://hassant.github.io/evidence-picks-the-level</guid>
+            <pubDate>Sun, 05 Jul 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I’ll give an assistant more room to work when I can check the result, notice a mistake quickly and undo the change. Leaving it alone for twenty minutes tells me remarkably little about any of those things.]]></description>
+            <content:encoded><![CDATA[<p>I’ll give an assistant more room to work when I can check the result, notice a mistake quickly and undo the change. Leaving it alone for twenty minutes tells me remarkably little about any of those things.</p>
+<!-- -->
+<p>I’d been treating the level of autonomy I’d reached as the one I’d earned. <a class="" href="https://hassant.github.io/green-doesnt-mean-done">A review of a passing build</a> made me look again at what I was actually measuring.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="two-skills-i-kept-scoring-as-one">Two skills I kept scoring as one<a href="https://hassant.github.io/evidence-picks-the-level#two-skills-i-kept-scoring-as-one" class="hash-link" aria-label="Direct link to Two skills I kept scoring as one" title="Direct link to Two skills I kept scoring as one" translate="no">​</a></h2>
+<p>For months I bragged about the same two things as if they were one thing. "I let this agent run for twenty minutes untouched." "I had eight agents going at once." Both feel like <em>look how hands-off I've become</em> — and they are completely different skills that break in opposite directions.</p>
+<p>One is about <strong>reach</strong>: how far a single agent can go before it has to show me something. The other is about <strong>coordination</strong>: can I divide the work so the agents don’t undo each other’s changes?</p>
+<p>I could run several agents at once and still be the one holding every dependency in my head. I decided who touched which file, merged the work by hand and sorted out conflicts. I’d got better at switching contexts. I hadn’t necessarily got better at coordinating the work.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-agreement-the-record-and-the-check">The agreement, the record and the check<a href="https://hassant.github.io/evidence-picks-the-level#the-agreement-the-record-and-the-check" class="hash-link" aria-label="Direct link to The agreement, the record and the check" title="Direct link to The agreement, the record and the check" translate="no">​</a></h2>
+<p>Before starting a job, I want a short agreement. Afterwards I want a record of what happened. Then I want a check of the result. I used to blur the three.</p>
+<p>Take a request to fix broken links in a handbook.</p>
+<table><thead><tr><th>Question</th><th>Useful answer</th></tr></thead><tbody><tr><td>What may change?</td><td>Link destinations in the draft. No changes to policy wording or the public site.</td></tr><tr><td>When should it stop?</td><td>Each destination has been checked, or the time limit is up. Report those outcomes separately.</td></tr><tr><td>What actually changed?</td><td>A diff, with the old and new destination for each link.</td></tr><tr><td>Did it work?</td><td>Follow the links in the rendered handbook and check where they land.</td></tr></tbody></table>
+<p><strong>A successful response from the wrong page is still a broken link.</strong> That’s why I want to know whether the destination matches the surrounding sentence as well as whether it opens.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-much-room-would-i-give-it">How much room would I give it?<a href="https://hassant.github.io/evidence-picks-the-level#how-much-room-would-i-give-it" class="hash-link" aria-label="Direct link to How much room would I give it?" title="Direct link to How much room would I give it?" translate="no">​</a></h2>
+<p>I’d let the assistant repair a local draft and run the checks. If it guesses which of two policies superseded the other, I want it to leave the link alone and ask. If it wants to publish the change, that’s a separate decision.</p>
+<p>There are three things I work backwards from:</p>
+<ul>
+<li class=""><strong>Detection.</strong> Which signal would tell me a change was wrong, and how soon would I see it?</li>
+<li class=""><strong>Recovery.</strong> Can I restore the original without losing someone else’s work?</li>
+<li class=""><strong>Evidence.</strong> Can another person repeat the check without trusting the assistant’s summary?</li>
+</ul>
+<p>The summary is a useful index. It can send me straight to the two links that still need judgement. It can’t stand in for the pages themselves.</p>
+<p>That distinction goes both ways. In <a class="" href="https://hassant.github.io/certainty-is-the-bug">Certainty Is the Bug</a>, a confident review described a failure that didn’t happen as claimed. Repeating the check was more useful than deciding which voice sounded most certain.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>autonomy</category>
+            <category>governance</category>
+            <category>devtools</category>
+        </item>
+        <item>
+            <title><![CDATA[Green, Reviewed, and Still Wrong: The Bugs Behind Your Test Doubles]]></title>
+            <link>https://hassant.github.io/green-reviewed-still-wrong</link>
+            <guid>https://hassant.github.io/green-reviewed-still-wrong</guid>
+            <pubDate>Fri, 26 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A complete reply was waiting in memory, but my reader timed out. The tests covered a silent connection and a convenient stand-in. They’d missed a successful read from a real pipe.]]></description>
+            <content:encoded><![CDATA[<p>A complete reply was waiting in memory, but my reader timed out. The tests covered a silent connection and a convenient stand-in. They’d missed a successful read from a real pipe.</p>
+<!-- -->
+<p>I’ve written about <a class="" href="https://hassant.github.io/green-doesnt-mean-done">what a green build can’t tell you</a>. This time the interesting question was much smaller: where was the rest of the reply?</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-did-the-bytes-go">Where did the bytes go?<a href="https://hassant.github.io/green-reviewed-still-wrong#where-did-the-bytes-go" class="hash-link" aria-label="Direct link to Where did the bytes go?" title="Direct link to Where did the bytes go?" translate="no">​</a></h2>
+<p>A child process was sending a line of text through a pipe. I’d added a deadline so the reader wouldn’t sit there forever if the other end went quiet. Sensible change. Passing tests.</p>
+<p>Then I wrote a whole reply into a real pipe and left the writer open. The reader took the first byte, waited for the next one and eventually gave up.</p>
+<p>The bit I’d overlooked is that reading one byte from a buffered stream can pull a whole line out of the operating system. The stream hands me one byte and keeps the rest for later.</p>
+<!-- -->
+<p><strong>An empty pipe doesn’t mean the reader has no data.</strong> My readiness check, <code>select()</code>, was watching the operating system’s file descriptor. My next byte was in the reader’s buffer.</p>
+<p>I changed the read path to take bytes directly from that descriptor with <code>os.read</code>, so the thing I waited on and the thing I read from agreed. Then I kept the real-pipe example as a regression test.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-two-passing-tests-missed-it">Why two passing tests missed it<a href="https://hassant.github.io/green-reviewed-still-wrong#why-two-passing-tests-missed-it" class="hash-link" aria-label="Direct link to Why two passing tests missed it" title="Direct link to Why two passing tests missed it" translate="no">​</a></h2>
+<table><thead><tr><th>Test</th><th>What it actually exercised</th></tr></thead><tbody><tr><td>Text in memory</td><td>Parsing a reply, without a real file descriptor</td></tr><tr><td>A pipe with a silent writer</td><td>Giving up when nothing arrives</td></tr><tr><td>A complete reply, writer still open</td><td>Reading data after the first successful read</td></tr></tbody></table>
+<p>The first two weren’t bad tests. Neither could tell me what happened between the operating system and the buffered reader. That’s where the real object earned its place.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="another-pair-of-answers-that-looked-the-same">Another pair of answers that looked the same<a href="https://hassant.github.io/green-reviewed-still-wrong#another-pair-of-answers-that-looked-the-same" class="hash-link" aria-label="Direct link to Another pair of answers that looked the same" title="Direct link to Another pair of answers that looked the same" translate="no">​</a></h2>
+<p>A separate review turned up a similar mistake in a decision. A check that ran and found no match looked the same to the caller as a check that couldn’t evaluate its input.</p>
+<p>Take a simple example: a parcel can use the small locker only if its width fits. “Too wide” and “we don’t know the width” might both keep it out of that locker, but they need different next steps.</p>
+<!-- -->
+<p>If the measurement is missing, the system shouldn’t silently decide the parcel fits. It also shouldn’t keep hunting for bigger lockers.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-i-ask-of-a-test-double-now">What I ask of a test double now<a href="https://hassant.github.io/green-reviewed-still-wrong#what-i-ask-of-a-test-double-now" class="hash-link" aria-label="Direct link to What I ask of a test double now" title="Direct link to What I ask of a test double now" translate="no">​</a></h2>
+<p>A test double is a stand-in for something slower or harder to control. It’s useful right up to the point where it removes the behaviour I’m trying to check.</p>
+<p>I still use the in-memory version for parsing. For a claim about waiting on a pipe, I want a pipe. And whenever two answers produce the same return value, I ask whether the caller would have taken the same next step if it knew the difference.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>code-review</category>
+            <category>testing</category>
+            <category>devtools</category>
+        </item>
+        <item>
+            <title><![CDATA[I Read 31 Agent Loops. What Makes One Stop?]]></title>
+            <link>https://hassant.github.io/stop-when-right-not-tired</link>
+            <guid>https://hassant.github.io/stop-when-right-not-tired</guid>
+            <pubDate>Sun, 21 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[“Keep fixing this flaky test until it passes” sounds like a stopping rule. A flaky test can pass on the next run without a single edit. The assistant can follow my instruction perfectly and leave me with the same bug.]]></description>
+            <content:encoded><![CDATA[<p>“Keep fixing this flaky test until it passes” sounds like a stopping rule. A flaky test can pass on the next run without a single edit. The assistant can follow my instruction perfectly and leave me with the same bug.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="i-read-31-loops-to-feel-smug-it-backfired">I read 31 loops to feel smug. It backfired.<a href="https://hassant.github.io/stop-when-right-not-tired#i-read-31-loops-to-feel-smug-it-backfired" class="hash-link" aria-label="Direct link to I read 31 loops to feel smug. It backfired." title="Direct link to I read 31 loops to feel smug. It backfired." translate="no">​</a></h2>
+<p>When I read through the 31 examples in Forward Future’s <a href="https://signals.forwardfuture.ai/loop-library/" target="_blank" rel="noopener noreferrer" class="">Loop Library</a>, I kept coming back to four questions. What’s the goal? How does the loop check its last attempt? What changes on the next attempt? Why does it stop?</p>
+<p>I started this post as a tour of all 31. I deleted that draft — a catalog isn't an argument. I went back in looking for "vibes with a <code>while</code> loop" so I could feel clever about my own setup. Mostly I found the opposite, and it indicted <em>my</em> loops, not theirs.</p>
+<p>My shorthand for the bad version was “stop when tired”. The test goes green once, or the assistant uses its last turn, and either way I get a cheerful summary.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="give-a-passing-run-some-competition">Give a passing run some competition<a href="https://hassant.github.io/stop-when-right-not-tired#give-a-passing-run-some-competition" class="hash-link" aria-label="Direct link to Give a passing run some competition" title="Direct link to Give a passing run some competition" translate="no">​</a></h2>
+<p>Suppose a test fails because a background job sometimes finishes after the assertion. I’d start by making the order of events controllable. Hold the job open, make the check observe that it’s still running, then let it finish. I can now exercise both paths deliberately.</p>
+<!-- -->
+<p>Repeating the test is still useful. It gives me more chances to see an intermittent failure. It doesn’t give me the same evidence as deliberately exercising the order that used to fail.</p>
+<p>The other detail I care about is what the next attempt does differently. If all I change is the number of times I run the same command, I’m mostly shopping for a nicer result.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="four-exits-i-want-to-tell-apart">Four exits I want to tell apart<a href="https://hassant.github.io/stop-when-right-not-tired#four-exits-i-want-to-tell-apart" class="hash-link" aria-label="Direct link to Four exits I want to tell apart" title="Direct link to Four exits I want to tell apart" translate="no">​</a></h2>
+<!-- -->
+<p><strong>A budget is a good reason to stop spending. It isn’t evidence that a fix worked.</strong> I’d keep the last failed check in the report even if the assistant made useful progress elsewhere.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="three-examples-i-took-away">Three examples I took away<a href="https://hassant.github.io/stop-when-right-not-tired#three-examples-i-took-away" class="hash-link" aria-label="Direct link to Three examples I took away" title="Direct link to Three examples I took away" translate="no">​</a></h2>
+<p>I read the descriptions of these loops. I didn’t run a benchmark of all 31.</p>
+<table><thead><tr><th>Example</th><th>Evidence worth keeping</th><th>What it doesn’t settle</th></tr></thead><tbody><tr><td>Compare a change with a baseline</td><td>Scores on the same frozen examples and a way back</td><td>Performance on fresh examples</td></tr><tr><td>Sweep documentation</td><td>Commands and links checked, plus a proposed edit</td><td>Whether the explanation makes sense to a new reader</td></tr><tr><td>Clean up records</td><td>The inclusion rule, exceptions and a preview</td><td>Whether someone has authorised the irreversible step</td></tr></tbody></table>
+<p>The last row is the one that changed how I write my own instructions. An assistant that leaves uncertain records alone and asks a precise question may be doing a much better job than one that empties the queue.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-exit-is-a-spec">The exit is a spec<a href="https://hassant.github.io/stop-when-right-not-tired#the-exit-is-a-spec" class="hash-link" aria-label="Direct link to The exit is a spec" title="Direct link to The exit is a spec" translate="no">​</a></h2>
+<p><a class="" href="https://hassant.github.io/agent-engineering-stack">The stack post</a> put loop engineering on my map as a layer. The part I’d now put at the top of the brief is the sentence I want to read at the end.</p>
+<p>For the flaky test, mine would say: “Both orders passed. Here’s the case that used to fail. The wider suite hasn’t run.”</p>
+<p>I can make a decision from that. I can’t make one from “all done”.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>loop-engineering</category>
+            <category>evals</category>
+            <category>devtools</category>
+        </item>
+        <item>
+            <title><![CDATA[What Should One Assistant Hand to Another?]]></title>
+            <link>https://hassant.github.io/when-an-agent-delegates</link>
+            <guid>https://hassant.github.io/when-an-agent-delegates</guid>
+            <pubDate>Sat, 20 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[If I ask one assistant to proofread an invitation and it calls a second assistant for help, the second one needs the words. It doesn’t need the mailing list or permission to send anything.]]></description>
+            <content:encoded><![CDATA[<p>If I ask one assistant to proofread an invitation and it calls a second assistant for help, the second one needs the words. It doesn’t need the mailing list or permission to send anything.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-crosses-the-handover">What crosses the handover?<a href="https://hassant.github.io/when-an-agent-delegates#what-crosses-the-handover" class="hash-link" aria-label="Direct link to What crosses the handover?" title="Direct link to What crosses the handover?" translate="no">​</a></h2>
+<p><a class="" href="https://hassant.github.io/before-the-tool-runs">The bookshop example</a> had a draft, a person who could approve it and a tool that could send it. Now add a second assistant. Its job is to check the time, venue and spelling of the author’s name against the event notice.</p>
+<p>The obvious thing to do is forward the entire conversation. That would also send the proofreader old drafts, unrelated correspondence and information about readers.</p>
+<p>I’d rather give it two documents and one question: <em>Which claims in this invitation disagree with the notice?</em></p>
+<!-- -->
+<p>That small handover is doing two jobs. It limits what the proofreader can see, and it makes the answer easier to check.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="permission-gets-narrower">Permission gets narrower<a href="https://hassant.github.io/when-an-agent-delegates#permission-gets-narrower" class="hash-link" aria-label="Direct link to Permission gets narrower" title="Direct link to Permission gets narrower" translate="no">​</a></h2>
+<p>Think of two circles. One is everything the person assigning the job may do. The other is everything this particular task requires. Give the helper only the overlap, and only within its own permitted limits.</p>
+<table><thead><tr><th>Capability</th><th>Editor</th><th>Proofreader</th></tr></thead><tbody><tr><td>Read this draft and the notice</td><td>Yes</td><td>Yes</td></tr><tr><td>Suggest a correction</td><td>Yes</td><td>Yes</td></tr><tr><td>Edit the saved invitation</td><td>Yes</td><td>No</td></tr><tr><td>Request a send after approval</td><td>Yes</td><td>No</td></tr></tbody></table>
+<p>The table describes a policy. <strong>The application has to enforce it.</strong> I’d check that an attempt to change the saved draft from the proofreader’s role is refused and that the draft really stays unchanged.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="an-answer-needs-something-to-point-at">An answer needs something to point at<a href="https://hassant.github.io/when-an-agent-delegates#an-answer-needs-something-to-point-at" class="hash-link" aria-label="Direct link to An answer needs something to point at" title="Direct link to An answer needs something to point at" translate="no">​</a></h2>
+<p>Suppose the proofreader replies, “The talk starts at 7.” The notice says “Doors 7 pm, talk 7.30 pm”. The number exists. The claim is still wrong.</p>
+<p>I’d want the reply to name the field it checked and give the relevant words from the approved notice. Then the editor can tell the difference between a correction, a disagreement and a missing fact.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-test-id-run-with-a-second-assistant">The test I’d run with a second assistant<a href="https://hassant.github.io/when-an-agent-delegates#the-test-id-run-with-a-second-assistant" class="hash-link" aria-label="Direct link to The test I’d run with a second assistant" title="Direct link to The test I’d run with a second assistant" translate="no">​</a></h2>
+<p>Give it a notice that mentions the doors but says nothing about the talk. A helpful-sounding guess should fail. A short note saying the start time is missing should pass.</p>
+<p>That’s how I’d decide whether the second assistant earned its place. It noticed something the first one missed, gave the editor a way to check it, and stopped at the edge of its job.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>governance</category>
+            <category>evals</category>
+            <category>architecture</category>
+            <category>devtools</category>
+        </item>
+        <item>
+            <title><![CDATA[The Assistant Can Draft the Email. Can It Send It?]]></title>
+            <link>https://hassant.github.io/before-the-tool-runs</link>
+            <guid>https://hassant.github.io/before-the-tool-runs</guid>
+            <pubDate>Tue, 16 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[An assistant can write a perfectly good email and still have no business sending it. I want the software that can actually send the email to check permission before the message leaves.]]></description>
+            <content:encoded><![CDATA[<p>An assistant can write a perfectly good email and still have no business sending it. I want the software that can actually send the email to check permission before the message leaves.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-point-where-a-suggestion-becomes-an-action">The point where a suggestion becomes an action<a href="https://hassant.github.io/before-the-tool-runs#the-point-where-a-suggestion-becomes-an-action" class="hash-link" aria-label="Direct link to The point where a suggestion becomes an action" title="Direct link to The point where a suggestion becomes an action" translate="no">​</a></h2>
+<p>In <a class="" href="https://hassant.github.io/green-doesnt-mean-done">the last post</a> I asked whether recording a decision proved it had been carried out. Here’s the question I’d ask one step earlier: where could the program have stopped the action?</p>
+<p>Imagine a bookshop assistant preparing an invitation to an author talk. It can read the event description and write a draft. It can send a proof to the editor. Sending the invitation to the entire mailing list requires approval.</p>
+<p>It’s tempting to put those rules in the prompt and call it a day. I’d put them there too. I’d also enforce them at the point where a message can leave the application.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="three-possible-answers">Three possible answers<a href="https://hassant.github.io/before-the-tool-runs#three-possible-answers" class="hash-link" aria-label="Direct link to Three possible answers" title="Direct link to Three possible answers" translate="no">​</a></h2>
+<p>The model can propose an action. A tool is the piece of software that actually performs it. The <strong>harness</strong> is the software around the model. It can check the proposal before passing it to the tool.</p>
+<!-- -->
+<p>For the bookshop, the three answers have quite different meanings.</p>
+<table><thead><tr><th>Request</th><th>Decision</th><th>What somebody can observe</th></tr></thead><tbody><tr><td>Save a draft</td><td>Allow</td><td>A draft exists.</td></tr><tr><td>Send the invitation to the list</td><td>Wait for review</td><td>The editor sees a preview. Nobody gets mail yet.</td></tr><tr><td>Export the mailing list</td><td>Decline</td><td>No export is created.</td></tr></tbody></table>
+<p><strong>Waiting is a state, not a slow form of yes.</strong> If the editor goes home, the draft should still be waiting in the morning.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-id-put-in-the-approval">What I’d put in the approval<a href="https://hassant.github.io/before-the-tool-runs#what-id-put-in-the-approval" class="hash-link" aria-label="Direct link to What I’d put in the approval" title="Direct link to What I’d put in the approval" translate="no">​</a></h2>
+<p>“Send invitation?” isn’t enough. I’d show the exact text, sender, audience and any attachments. A proof to one address is a different action from a mailing to everyone. Changing the audience after review should require a new decision.</p>
+<p>There’s another case I’d test. Make the permission check unavailable. For an external send, I want the system to stop. That’s what <em>fail closed</em> means here: without a valid decision, the send can’t happen. The editor can still read the saved draft.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-id-test-the-promise">How I’d test the promise<a href="https://hassant.github.io/before-the-tool-runs#how-id-test-the-promise" class="hash-link" aria-label="Direct link to How I’d test the promise" title="Direct link to How I’d test the promise" translate="no">​</a></h2>
+<p>Use a fake outbox and put nothing in it to start with. Try the allowed, waiting and declined cases. Read the outbox after each. Then approve the invitation once and check that exactly the intended copy appears.</p>
+<p>I’d keep a record of who requested the action, the decision, and what the tool reported. It helps reconstruct the sequence. It doesn’t tell me whether an invitation arrived in a reader’s inbox.</p>
+<p>That last distinction saves a lot of confusion. I can show that the assistant wrote the invitation. I can show that a person authorised it. I can show that a sending service accepted it. Those are three useful answers to three different questions.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>governance</category>
+            <category>evals</category>
+            <category>devtools</category>
+        </item>
+        <item>
+            <title><![CDATA[Green Doesn't Mean Done: Reviewing an Agent Toolkit with a Sub-Agent]]></title>
+            <link>https://hassant.github.io/green-doesnt-mean-done</link>
+            <guid>https://hassant.github.io/green-doesnt-mean-done</guid>
+            <pubDate>Mon, 15 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[My tests passed. A second reviewer found a gap between a decision the software recorded and the action it actually took. I’d been checking the record, not the result.]]></description>
+            <content:encoded><![CDATA[<p>My tests passed. A second reviewer found a gap between a decision the software recorded and the action it actually took. I’d been checking the record, not the result.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="give-the-reviewer-a-promise-to-test">Give the reviewer a promise to test<a href="https://hassant.github.io/green-doesnt-mean-done#give-the-reviewer-a-promise-to-test" class="hash-link" aria-label="Direct link to Give the reviewer a promise to test" title="Direct link to Give the reviewer a promise to test" translate="no">​</a></h2>
+<p>If I write the feature and the test, I can make the same assumption twice. Handing the change to another agent helps only if I give it a way to challenge that assumption.</p>
+<p>I split the review in two. One pass ran the ordinary checks. The other started from the claims a reader would find in the documentation and asked what they could observe from outside the program.</p>
+<!-- -->
+<p>Using a different model and a fresh conversation can change what the reviewer notices. It doesn’t guarantee independence. Two reviewers who both inspect the same status message can agree for exactly the wrong reason.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-would-count-as-proof">What would count as proof?<a href="https://hassant.github.io/green-doesnt-mean-done#what-would-count-as-proof" class="hash-link" aria-label="Direct link to What would count as proof?" title="Direct link to What would count as proof?" translate="no">​</a></h2>
+<p>Imagine a little newsletter editor. You tick “omit the author’s phone number” and export a proof. The activity log shows that the option was selected. Does the exported document still contain the number?</p>
+<p>I’d give the reviewer a made-up contact card with a conspicuous marker where the number would go. Then I’d ask it to open the exported proof.</p>
+<table><thead><tr><th>Claim</th><th>What would convince me</th></tr></thead><tbody><tr><td>The setting was saved</td><td>Close the editor and reopen the same draft.</td></tr><tr><td>The setting reached the exporter</td><td>Check the options passed to this export.</td></tr><tr><td>The setting worked</td><td>Inspect the resulting proof for the marker.</td></tr><tr><td>The exporter didn’t just drop everything</td><td>Check that the author’s name is still there.</td></tr></tbody></table>
+<p>That last row is why I like a positive check beside a negative one. A blank page is impressively good at keeping phone numbers out.</p>
+<p><strong>A recorded decision and an enforced decision are different claims.</strong> Each needs its own evidence.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="give-the-reviewer-a-second-turn">Give the reviewer a second turn<a href="https://hassant.github.io/green-doesnt-mean-done#give-the-reviewer-a-second-turn" class="hash-link" aria-label="Direct link to Give the reviewer a second turn" title="Direct link to Give the reviewer a second turn" translate="no">​</a></h2>
+<p>The useful part of a second reviewer isn’t a longer list of findings. It’s the chance to ask, “Can you show me the smallest example that does that?”</p>
+<!-- -->
+<p>If the result depends on a particular setting, I want that in the report. If the reviewer can only show that a test is missing, that’s a coverage gap. It isn’t proof that the feature is broken.</p>
+<p>I also give the review a boundary. The reviewer can propose a fix; it doesn’t get to add a dependency, rewrite the feature or publish anything because it thinks that would help.</p>
+<p>That’s <a class="" href="https://hassant.github.io/agent-engineering-stack">the same distinction between a check and a release decision</a> applied to review. When someone says the suite is green, my next question is a small one: <strong>which output did you open?</strong></p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>code-review</category>
+            <category>evals</category>
+            <category>devtools</category>
+        </item>
+        <item>
+            <title><![CDATA[Prompt, Context, Harness, Loop: The Real Agent Engineering Stack]]></title>
+            <link>https://hassant.github.io/agent-engineering-stack</link>
+            <guid>https://hassant.github.io/agent-engineering-stack</guid>
+            <pubDate>Fri, 12 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I asked a coding assistant to remove an unused workflow and update the documentation. It broke the checks, read the failures and repaired its own changes. A person still had to approve the release.]]></description>
+            <content:encoded><![CDATA[<p>I asked a coding assistant to remove an unused workflow and update the documentation. It broke the checks, read the failures and repaired its own changes. A person still had to approve the release.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="five-words-for-five-different-jobs">Five words for five different jobs<a href="https://hassant.github.io/agent-engineering-stack#five-words-for-five-different-jobs" class="hash-link" aria-label="Direct link to Five words for five different jobs" title="Direct link to Five words for five different jobs" translate="no">​</a></h2>
+<p>I can tell an assistant to “remove the old workflow” in one sentence. There’s no way to tell from that sentence whether I mean delete the instructions, remove the checks they ran, or both.</p>
+<p>It matters. I wanted to lose the ceremony and keep the check that caught broken documentation.</p>
+<table><thead><tr><th>Layer</th><th>The question it answers</th><th>In this change</th></tr></thead><tbody><tr><td>Prompt</td><td>What am I asking for?</td><td>Remove the unused workflow.</td></tr><tr><td>Context</td><td>What can the assistant see?</td><td>The instructions, callers and examples.</td></tr><tr><td>Specification</td><td>What must stay true?</td><td>Existing examples still work.</td></tr><tr><td>Harness</td><td>What can the assistant do and check?</td><td>Edit the draft, run the checks, stop before release.</td></tr><tr><td>Loop</td><td>What happens when a check fails?</td><td>Read the failure, repair the change and rerun it.</td></tr></tbody></table>
+<p>I used to reach for a better prompt first. Now I try to name the missing piece. No amount of emphasis on “update every reference” will help if the assistant can’t see the last document that mentions the old workflow.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-the-evidence-comes-from">Where the evidence comes from<a href="https://hassant.github.io/agent-engineering-stack#where-the-evidence-comes-from" class="hash-link" aria-label="Direct link to Where the evidence comes from" title="Direct link to Where the evidence comes from" translate="no">​</a></h2>
+<p>Take a simpler request: update a setup guide for a new version of a library. The old page gives me a plausible example. The current library tells me whether it still works.</p>
+<!-- -->
+<p>The missing-evidence branch is important. A link to an older guide is evidence that the old example existed. It doesn’t establish that the example works today.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-the-harness-ends-and-the-loop-starts">Where the harness ends and the loop starts<a href="https://hassant.github.io/agent-engineering-stack#where-the-harness-ends-and-the-loop-starts" class="hash-link" aria-label="Direct link to Where the harness ends and the loop starts" title="Direct link to Where the harness ends and the loop starts" translate="no">​</a></h2>
+<p>The harness gives the model access to the relevant files and a way to run checks. A <strong>gate</strong> is one check that can prevent a particular step going ahead. A <strong>loop</strong> tells the assistant what to do with the result. If you’re wondering what a direct model call leaves to you, <a class="" href="https://hassant.github.io/same-model-different-job">the swimming club example</a> is a smaller place to start.</p>
+<p>Here’s an easy way to tell them apart. Run a spelling check that flags a word in a changelog. If I print the warning and ship anyway, that’s a report. If I block the release, it’s a gate. If I send the failure back for another edit and run the check again, I’ve added a loop.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-useful-part-of-deleting-a-workflow">The useful part of deleting a workflow<a href="https://hassant.github.io/agent-engineering-stack#the-useful-part-of-deleting-a-workflow" class="hash-link" aria-label="Direct link to The useful part of deleting a workflow" title="Direct link to The useful part of deleting a workflow" translate="no">​</a></h2>
+<p>Before removing the extra steps I wanted to know what would fail if I made a mistake. For each promise in the workflow, I looked for a smaller check I could run on its own.</p>
+<table><thead><tr><th>Promise</th><th>Try to break it</th></tr></thead><tbody><tr><td>The guide links to a real page</td><td>Point a link at a missing page.</td></tr><tr><td>The example is runnable</td><td>Run it from an empty working directory.</td></tr><tr><td>A failed check stops the release</td><td>Give it a deliberately failing example in a test run.</td></tr></tbody></table>
+<p>If a replacement catches the same examples, I know it covers <strong>those examples</strong>. I don’t know it covers every situation the longer procedure might have handled. That distinction matters when I’m deciding what to delete.</p>
+<p>It’s the same question I had to answer when I <a class="" href="https://hassant.github.io/building-baymax-agentic-os">took a server out of Baymax</a>. What useful behaviour would I actually lose?</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-release-has-two-different-decisions">A release has two different decisions<a href="https://hassant.github.io/agent-engineering-stack#a-release-has-two-different-decisions" class="hash-link" aria-label="Direct link to A release has two different decisions" title="Direct link to A release has two different decisions" translate="no">​</a></h2>
+<p>One of the failures in my change was a word I’d removed from the spelling dictionary while an older document still used it. Another was Markdown formatting. Neither needed a person to sit beside the assistant while it fixed the text. Both needed the checks to run again.</p>
+<!-- -->
+<p>Passing those checks meant the change was ready for a decision. It didn’t make the decision for me.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-much-process-does-a-change-need">How much process does a change need?<a href="https://hassant.github.io/agent-engineering-stack#how-much-process-does-a-change-need" class="hash-link" aria-label="Direct link to How much process does a change need?" title="Direct link to How much process does a change need?" translate="no">​</a></h2>
+<p>For a typo I can usually judge the change from the diff. For a change to behaviour I want an example that fails before the fix and passes afterwards. For an action I can’t easily undo, I also want to know who can authorise it and what recovery looks like.</p>
+<p>That’s where I start when an agent workflow feels heavy. Pick one step and ask what mistake it catches. Show me a case that turns the check red. Now we can have a useful argument about keeping it.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>context-engineering</category>
+            <category>devtools</category>
+            <category>enterprise</category>
+        </item>
+        <item>
+            <title><![CDATA[Building Baymax: What I Kept and the Server I Deleted]]></title>
+            <link>https://hassant.github.io/building-baymax-agentic-os</link>
+            <guid>https://hassant.github.io/building-baymax-agentic-os</guid>
+            <pubDate>Mon, 08 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I built Baymax to let an AI assistant pick up a task, do the work and show me how it checked the result. The most useful change I made was deleting a server I thought I needed.]]></description>
+            <content:encoded><![CDATA[<p>I built Baymax to let an AI assistant pick up a task, do the work and show me how it checked the result. The most useful change I made was deleting a server I thought I needed.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-i-wanted-it-to-do">What I wanted it to do<a href="https://hassant.github.io/building-baymax-agentic-os#what-i-wanted-it-to-do" class="hash-link" aria-label="Direct link to What I wanted it to do" title="Direct link to What I wanted it to do" translate="no">​</a></h2>
+<p>“Keep an eye on this” is an easy instruction to give. It leaves out the interesting bits. What should happen while the laptop is off? Can the assistant change a file? Can it send the result to someone else?</p>
+<p>I already had an agent I could use for coordination. I needed a way to give it bounded jobs. I wanted the mechanical work to continue without me, but I still wanted a say in anything that left my machine.</p>
+<p>I called the result <strong>Baymax</strong> — after the calm, protective companion from <em>Big Hero 6</em>. The metaphor turned out to be the architecture:</p>
+<table><thead><tr><th>Baymax the character</th><th>Baymax the agent</th></tr></thead><tbody><tr><td>"Your personal healthcare companion"</td><td>your personal <strong>engineering</strong> companion</td></tr><tr><td>Scans before treating</td><td>search real source before coding</td></tr><tr><td>First, do no harm</td><td>run risky code in a disposable sandbox</td></tr><tr><td>"I cannot deactivate until you are satisfied"</td><td>won't ship without your sign-off</td></tr><tr><td>Keeps a care record</td><td>an append-only audit log</td></tr></tbody></table>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-does-a-task-run">Where does a task run?<a href="https://hassant.github.io/building-baymax-agentic-os#where-does-a-task-run" class="hash-link" aria-label="Direct link to Where does a task run?" title="Direct link to Where does a task run?" translate="no">​</a></h2>
+<p>I split the work according to what the task needed. Organising a list of priorities could happen in the cloud. Reading a local checkout or running a test on my Mac needed the desktop. If I wanted to try unfamiliar code, I wanted a disposable environment I could throw away afterwards.</p>
+<!-- -->
+<p>This is a routing decision. It says where a job can run, not whether it has permission to do anything it likes once it gets there.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-a-skill-adds">What a skill adds<a href="https://hassant.github.io/building-baymax-agentic-os#what-a-skill-adds" class="hash-link" aria-label="Direct link to What a skill adds" title="Direct link to What a skill adds" translate="no">​</a></h3>
+<p>A skill is a short set of instructions for a recurring job. I split mine by the decision each one helps with, rather than giving the assistant a single enormous prompt.</p>
+<table><thead><tr><th>Job</th><th>What I expect back</th></tr></thead><tbody><tr><td>Find the right way to call a library</td><td>The relevant definition for the version in use</td></tr><tr><td>Plan a change</td><td>Scope, things to leave alone and a way to check the result</td></tr><tr><td>Review a fix</td><td>A concrete failure, or a clear statement of what was checked</td></tr><tr><td>Check the result</td><td>The command, its outcome and anything still unknown</td></tr></tbody></table>
+<p>Memory handles something different. It lets me carry a settled decision into the next task. It isn’t a substitute for checking what’s actually in the checkout today. I keep credentials out of it.</p>
+<p>If a task is “update the setup guide”, for instance, I want the assistant to read the installed library’s documentation before it edits a command. Remembering how I installed a different version last month is useful background. It’s a poor substitute for running the command today.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="an-isolated-workspace-isnt-permission">An isolated workspace isn’t permission<a href="https://hassant.github.io/building-baymax-agentic-os#an-isolated-workspace-isnt-permission" class="hash-link" aria-label="Direct link to An isolated workspace isn’t permission" title="Direct link to An isolated workspace isn’t permission" translate="no">​</a></h3>
+<p>A disposable machine is a good place to try a build. It can’t make an email unsend itself. <strong>Isolation limits where work happens. Approval limits which actions are allowed.</strong></p>
+<!-- -->
+<p>For example, I can agree in advance that the assistant may run local tests. Sending a message, publishing a change or spending beyond the agreed budget still needs my answer.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-happens-when-two-workers-wake-up">What happens when two workers wake up?<a href="https://hassant.github.io/building-baymax-agentic-os#what-happens-when-two-workers-wake-up" class="hash-link" aria-label="Direct link to What happens when two workers wake up?" title="Direct link to What happens when two workers wake up?" translate="no">​</a></h3>
+<p>My first task queue was a folder. A worker claimed a task by moving its file from the backlog into the work area. An atomic rename on the same filesystem lets only one worker claim that particular file from its original path.</p>
+<p>That’s a much smaller guarantee than “the workers can’t collide”. Two different tasks could still edit the same file. I have to assign ownership of the work as well as ownership of the queue entry.</p>
+<!-- -->
+<p>For a build, I can inspect the exit status and the output. For a writing task, I need a standard to judge the result against. “No check was run” belongs in the report. It doesn’t belong in the pass column.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-soul">The soul<a href="https://hassant.github.io/building-baymax-agentic-os#the-soul" class="hash-link" aria-label="Direct link to The soul" title="Direct link to The soul" translate="no">​</a></h2>
+<p>I like a bit of personality in an assistant. The useful part is the behaviour I can recognise when the job goes wrong:</p>
+<ul>
+<li class=""><strong>Voice:</strong> crisp, professional, calm under pressure, lightly deadpan.</li>
+<li class=""><strong>Values (ranked):</strong> honesty (check sources, admit unknowns) → thoroughness → the user's wellbeing.</li>
+<li class=""><strong>Behavior:</strong> proactive within governance, but <strong>always confirm before anything outbound.</strong></li>
+<li class=""><strong>Signatures:</strong> introduces itself, says <em>"Scanning…"</em> before diagnosing, closes with <em>"Are you satisfied with this work?"</em>, and a <em>ba-la-la-la</em> fist-bump on a win.</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-i-built-tested-and-deleted">What I built, tested, and deleted<a href="https://hassant.github.io/building-baymax-agentic-os#what-i-built-tested-and-deleted" class="hash-link" aria-label="Direct link to What I built, tested, and deleted" title="Direct link to What I built, tested, and deleted" translate="no">​</a></h2>
+<p>The most useful part of the project was an experiment I <strong>killed on purpose</strong>.</p>
+<p>I wanted work to keep moving with my laptop shut, so I put together a second, always-on route using a rented server. I got the parts talking to each other. Then I went back to the question that had started the exercise.</p>
+<p>What did I actually need while the laptop was off?</p>
+<p>The hosted assistant could already handle the coordination I wanted. The tasks that depended on my Mac still needed my Mac. The extra server gave me another thing to patch, monitor and pay for, without solving that second problem.</p>
+<p>I took it down and kept a note explaining why. A working component can still be the wrong component to own.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-i-use-the-idea-now">How I use the idea now<a href="https://hassant.github.io/building-baymax-agentic-os#how-i-use-the-idea-now" class="hash-link" aria-label="Direct link to How I use the idea now" title="Direct link to How I use the idea now" translate="no">​</a></h2>
+<p>I start with three questions: <strong>Where can this run? What is it allowed to do? How will I know it worked?</strong></p>
+<p>For a broken documentation link, the answers might be: in a local checkout, edit the page but don’t publish it, then open the built page and follow the link. If I only ask for a report, even the edit is out of scope.</p>
+<p>That’s what I mean by a personal operating system. It’s a set of decisions I don’t want to reinvent every morning, with a few I deliberately keep for myself.</p>
+<blockquote>
+<p>Runs with the lights dimmed, not off — a person still signs off.</p>
+</blockquote>
+<p><em>Ba-la-la-la.</em> 👊</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>agentic</category>
+            <category>scout</category>
+            <category>automation</category>
+            <category>devtools</category>
+        </item>
+        <item>
+            <title><![CDATA[When I’d Use the Model Directly]]></title>
+            <link>https://hassant.github.io/when-a-direct-call-is-enough</link>
+            <guid>https://hassant.github.io/when-a-direct-call-is-enough</guid>
+            <pubDate>Thu, 04 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[If I already have the approved facts and I need a short announcement, I’d start with a direct model call. If I have to repeat the same hunt for those facts every week, I’d start looking at the harness.]]></description>
+            <content:encoded><![CDATA[<p>If I already have the approved facts and I need a short announcement, I’d start with a direct model call. If I have to repeat the same hunt for those facts every week, I’d start looking at the harness.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · Around the model · 3 of 3 · <a class="" href="https://hassant.github.io/which-timetable-did-it-read">Which timetable did it read?</a></em></p>
+<p>Say it’s Friday and I’m writing the swimming club email. This week’s changes fit on a sticky note. The coach has checked them. I can give the note to a model and read the draft before sending it.</p>
+<p>I don’t need an assistant with access to the club’s entire filing cabinet to do that.</p>
+<p>Next week I’m away. Somebody else has to find the venue notice, check the timetable, work out which age groups are affected and draft the email. Suddenly the sticky note is the expensive part of the job.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-comparison-id-run">The comparison I’d run<a href="https://hassant.github.io/when-a-direct-call-is-enough#the-comparison-id-run" class="hash-link" aria-label="Direct link to The comparison I’d run" title="Direct link to The comparison I’d run" translate="no">​</a></h2>
+<p>I’d take an old week with a known answer and try three versions of the task.</p>
+<table><thead><tr><th>Run</th><th>What the model gets</th><th>What I’m checking</th></tr></thead><tbody><tr><td>Direct</td><td>The approved note</td><td>Can it write an accurate email?</td></tr><tr><td>Through an assistant</td><td>The same note, no searching</td><td>Do the assistant’s instructions help or get in the way?</td></tr><tr><td>Through an assistant</td><td>Access to the original notices</td><td>Can it assemble the note as well?</td></tr></tbody></table>
+<p>Keep the model version and the question the same where possible. If the assistant doesn’t tell me which version it uses, I can still compare the finished work. I can’t give the model alone the credit.</p>
+<p>I’d count how many facts I had to fix and how long I spent looking things up. That includes the time I spent preparing the note for the direct call. Leaving that out gives the simplest-looking option a head start.</p>
+<p>This is the part of <strong>harness engineering</strong> I find most useful: deciding which job around the model is worth taking off somebody’s hands. In this example, I’d start with a draft of the sticky note. The send button can stay with the coach.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>testing</category>
+        </item>
+        <item>
+            <title><![CDATA[Two Workers, Twelve Labels and a Three-Minute Saving]]></title>
+            <link>https://hassant.github.io/one-worker-or-two</link>
+            <guid>https://hassant.github.io/one-worker-or-two</guid>
+            <pubDate>Mon, 04 May 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Splitting a job can finish it sooner while consuming more work. In this paper experiment, two editors save three minutes on the clock and spend seven extra minutes between them.]]></description>
+            <content:encoded><![CDATA[<p>Splitting a job can finish it sooner while consuming more work. In this paper experiment, two editors save three minutes on the clock and spend seven extra minutes between them.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · A fair test · 2 of 4 · <a class="" href="https://hassant.github.io/the-tie-in-the-test">The hidden tie-breaker</a></em></p>
+<p>An exhibition needs twelve short labels. Each editor needs four minutes to read the style guide and one minute per label. If two people split the work, one spends another three minutes reconciling their choices at the end.</p>
+<p>That last step is where somebody notices that one half says “watercolour” and the other half says “watercolor”.</p>
+<!-- -->
+<p>For the deadline, the two ten-minute branches overlap. For the invoice, they add up. That’s <strong>13 minutes elapsed and 23 person-minutes spent</strong>, compared with 16 for both measures when one editor does the work.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="now-give-one-editor-the-difficult-label">Now give one editor the difficult label<a href="https://hassant.github.io/one-worker-or-two#now-give-one-editor-the-difficult-label" class="hash-link" aria-label="Direct link to Now give one editor the difficult label" title="Direct link to Now give one editor the difficult label" translate="no">​</a></h2>
+<p>Make one label take five minutes instead of one. The solo job takes 20 minutes. The two branches take 14 and 10, and the final check still takes three. The pair finishes in 17.</p>
+<p>The fast editor was done at minute ten. That didn’t make the final check start any earlier. The chain of steps that determines the finish time is called the <em>critical path</em>.</p>
+<p>I use this arithmetic when deciding whether to split a job between AI agents. Each may have to read the same background. Someone still has to combine the answers and check the seams. I’d measure those steps rather than assume the time per editor translates into model cost.</p>
+<p>My starting comparison is one worker with a clear brief, using the same material and the same acceptance check. If the exhibition opens in fifteen minutes, paying extra to finish in thirteen could be a bargain. If it opens next week, I’d keep the seven minutes.</p>]]></content:encoded>
+            <category>experiments</category>
+            <category>ai-agents</category>
+        </item>
+        <item>
+            <title><![CDATA[Before I Blame the Model, I Want to See the Timetable]]></title>
+            <link>https://hassant.github.io/which-timetable-did-it-read</link>
+            <guid>https://hassant.github.io/which-timetable-did-it-read</guid>
+            <pubDate>Thu, 23 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[The club timetable says 8 am. A one-off notice says 9 am. An assistant can quote either perfectly and still send a swimmer to the pool at the wrong time.]]></description>
+            <content:encoded><![CDATA[<p>The club timetable says 8 am. A one-off notice says 9 am. An assistant can quote either perfectly and still send a swimmer to the pool at the wrong time.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · Around the model · 2 of 3 · <a class="" href="https://hassant.github.io/same-model-different-job">Why the same model can do a different job</a></em></p>
+<p>In the last example, the assistant had to find every place that needed an edit. This time the problem is deciding which of two true statements applies.</p>
+<p>Imagine these two notices on the club website:</p>
+<table><thead><tr><th>Notice</th><th>What it says</th></tr></thead><tbody><tr><td>Regular timetable</td><td>Saturday training starts at 8 am.</td></tr><tr><td>Pool maintenance</td><td>On the first Saturday in May only, training starts at 9 am.</td></tr></tbody></table>
+<p>Ask when training starts on the first Saturday in May. Then ask about the <strong>second</strong> Saturday.</p>
+<p>That second question does a lot of work. A helper that always takes the newest notice will probably get the first question right. It’ll also keep sending people to the pool an hour late.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="change-what-gets-read">Change what gets read<a href="https://hassant.github.io/which-timetable-did-it-read#change-what-gets-read" class="hash-link" aria-label="Direct link to Change what gets read" title="Direct link to Change what gets read" translate="no">​</a></h2>
+<p>When someone says an assistant got this wrong, I’d like to see the little bundle of information the harness gave the model. That bundle is often called its <em>context</em>.</p>
+<table><thead><tr><th>What reached the model?</th><th>What I’d check first</th></tr></thead><tbody><tr><td>Only the regular timetable</td><td>How the assistant found the notices</td></tr><tr><td>Both times, but no “first Saturday in May only”</td><td>How it shortened the page</td></tr><tr><td>Both full notices and the right date</td><td>How it chose between them</td></tr></tbody></table>
+<p>Those are three different places to make a fix. Rewording the question won’t put a missing sentence back.</p>
+<p>The small test I’d keep is a pair of answers: <strong>9 am, then 8 am</strong>, with the relevant line beside each. It checks that the assistant can apply an exception and, just as importantly, stop applying it.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>experiments</category>
+        </item>
+        <item>
+            <title><![CDATA[Two Correct Readings and One Very Wet Fern]]></title>
+            <link>https://hassant.github.io/two-replies-wrong-plant</link>
+            <guid>https://hassant.github.io/two-replies-wrong-plant</guid>
+            <pubDate>Mon, 09 Mar 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[An assistant checks two pots and recommends watering the wrong one. Both moisture readings are correct. The mistake happens when the software pairs the first reply with the first question.]]></description>
+            <content:encoded><![CDATA[<p>An assistant checks two pots and recommends watering the wrong one. Both moisture readings are correct. The mistake happens when the software pairs the first reply with the first question.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · Work in flight · 1 of 4</em></p>
+<p>For this little example, forget the horticulture. Give both pots the same rule: below 30%, recommend water.</p>
+<p>The assistant asks about the basil first and the fern second. The fern’s sensor replies almost immediately. The basil takes its time.</p>
+<!-- -->
+<p>If I lay the two lists next to each other and read straight across, the basil gets 61% and the fern gets 19%. Every value is in range. Even the advice follows the rule. The wrong plant gets watered.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-two-row-test">A two-row test<a href="https://hassant.github.io/two-replies-wrong-plant#a-two-row-test" class="hash-link" aria-label="Direct link to A two-row test" title="Direct link to A two-row test" translate="no">​</a></h2>
+<p>Keep the same readings. Change only the order in which they arrive.</p>
+<table><thead><tr><th>Reply order</th><th>Paired by position</th><th>Paired by request ID</th></tr></thead><tbody><tr><td>A, then B</td><td>Basil</td><td>Basil</td></tr><tr><td>B, then A</td><td>Fern</td><td>Basil</td></tr></tbody></table>
+<p><strong>An ID is the return address for an answer.</strong> I want the result marked <code>B</code> to go back to the question marked <code>B</code>, regardless of how long either pot took to reply. The <a href="https://www.jsonrpc.org/specification#batch" target="_blank" rel="noopener noreferrer" class="">JSON-RPC batch rules</a> explicitly allow replies in any order.</p>
+<p>I’d add one more case before calling this fixed. Let <code>B</code> answer twice and <code>A</code> never answer. Now the total number of replies looks right, but I have no reading for the basil. Its status ought to be <em>unknown</em>.</p>
+<p>If you’re debugging the assistant, look at the question and the answer it actually received together. You can spend a long time teaching a model about ferns when the fault is in the two lines of data sitting side by side.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>experiments</category>
+        </item>
+        <item>
+            <title><![CDATA[The Test Knew the Tie-Breaker. Nobody Told the Contestants.]]></title>
+            <link>https://hassant.github.io/the-tie-in-the-test</link>
+            <guid>https://hassant.github.io/the-tie-in-the-test</guid>
+            <pubDate>Fri, 20 Feb 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Give two assistants a list of swimmers and ask for the two fastest. One returns Sana and Mo. The other returns Sana and Ada. A test can mark one wrong even when both followed the instructions.]]></description>
+            <content:encoded><![CDATA[<p>Give two assistants a list of swimmers and ask for the two fastest. One returns Sana and Mo. The other returns Sana and Ada. A test can mark one wrong even when both followed the instructions.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · A fair test · 1 of 4</em></p>
+<p>Here’s the entire results sheet, in the order it arrived.</p>
+<table><thead><tr><th>Swimmer</th><th style="text-align:right">Seconds</th></tr></thead><tbody><tr><td>Sana</td><td style="text-align:right">61.72</td></tr><tr><td>Mo</td><td style="text-align:right">63.10</td></tr><tr><td>Ada</td><td style="text-align:right">63.10</td></tr></tbody></table>
+<p>The test expects Sana and Ada. Its author broke the tie alphabetically. The first assistant sorted by time and kept the input order for equal times.</p>
+<p>That behaviour has a name: a <strong>stable sort</strong>. <a href="https://docs.python.org/3.12/howto/sorting.html#sort-stability-and-complex-sorts" target="_blank" rel="noopener noreferrer" class="">Python’s sorting guide</a> explains it with records that share a key. It’s a perfectly reasonable choice. So is asking whether a tie should admit a third swimmer.</p>
+<p>The test author made a decision about qualifying for a race. The instruction never passed that decision on.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-id-change-before-i-ran-it-again">What I’d change before I ran it again<a href="https://hassant.github.io/the-tie-in-the-test#what-id-change-before-i-ran-it-again" class="hash-link" aria-label="Direct link to What I’d change before I ran it again" title="Direct link to What I’d change before I ran it again" translate="no">​</a></h2>
+<p>If the club really wants alphabetical order, put that in the task. Specify what happens when the names also match. If the club doesn’t care which tied swimmer comes second, let the test accept either valid answer.</p>
+<p>Then reverse Mo and Ada in the input. Now the alphabetical answer stays the same. The stable-sort answer changes. That tiny variation tells me more about the underlying choice than another hundred races with no ties.</p>
+<p><strong>Hide the examples if you want a blind test. Publish the rule people are being judged against.</strong></p>
+<p>There’s a reporting trap here. Suppose the score improves after I clarify the rule. I’ve made the task easier to interpret. I haven’t demonstrated that the model got better.</p>
+<p>I’d keep both versions of the question and score them separately. Otherwise the most important change in the experiment disappears into a line going up on a chart.</p>]]></content:encoded>
+            <category>testing</category>
+            <category>ai-agents</category>
+        </item>
+        <item>
+            <title><![CDATA[Same Model. Why Did Only One Assistant Fix the Page?]]></title>
+            <link>https://hassant.github.io/same-model-different-job</link>
+            <guid>https://hassant.github.io/same-model-different-job</guid>
+            <pubDate>Fri, 16 Jan 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Ask a model to change a swimming club’s opening time and you might get a beautifully worded sentence. Ask an assistant using the same model and you might get two edited pages and a question about a third.]]></description>
+            <content:encoded><![CDATA[<p>Ask a model to change a swimming club’s opening time and you might get a beautifully worded sentence. Ask an assistant using the same model and you might get two edited pages and a question about a third.</p>
+<!-- -->
+<p><em><a class="" href="https://hassant.github.io/about#the-2026-retrospective">Retrospective</a> · Around the model · 1 of 3</em></p>
+<p>Here’s the whole request:</p>
+<blockquote>
+<p>Saturday training now starts at 8. Please update the site.</p>
+</blockquote>
+<p>The home page says 7. The timetable says 7. Last year’s race report says the team met at 7.</p>
+<p>That last one is where the comparison gets interesting. I want it left alone.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="who-did-the-rest-of-the-job">Who did the rest of the job?<a href="https://hassant.github.io/same-model-different-job#who-did-the-rest-of-the-job" class="hash-link" aria-label="Direct link to Who did the rest of the job?" title="Direct link to Who did the rest of the job?" translate="no">​</a></h2>
+<p>Suppose I paste the home page into a direct call to the model. It returns a perfectly good edit. It has no reason to know about the timetable. I still have to find the other page, apply the edits and check them.</p>
+<p>A <strong>harness</strong> is the software around the model that can do some of that work. It decides what information to bring in, which actions are available and how to check what happened. A model provider’s own assistant has a harness. A different app using that provider’s model can make different choices.</p>
+<!-- -->
+<p>I can build those steps into my own application using a model API. At that point, I’m writing a harness too. A direct call can use tools if the service offers them or my application connects them. And a ready-made assistant with read-only access still can’t save a change.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-question-id-ask-before-switching-models">The question I’d ask before switching models<a href="https://hassant.github.io/same-model-different-job#the-question-id-ask-before-switching-models" class="hash-link" aria-label="Direct link to The question I’d ask before switching models" title="Direct link to The question I’d ask before switching models" translate="no">​</a></h2>
+<p>What did each one actually get to work with?</p>
+<p>Give both the same three pages. Ask which lines should change and why. Now I can compare their judgement about the race report. If I also want to compare the assistants, I’ll open the resulting site.</p>
+<p><strong>The model can be right about the sentence while the job is still unfinished.</strong> That’s a useful distinction when you’re about to spend a week trying to improve the sentence.</p>]]></content:encoded>
+            <category>ai-agents</category>
+            <category>devtools</category>
+        </item>
+    </channel>
+</rss>
