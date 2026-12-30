@@ -1,10 +1,10 @@
-# /dev/hassan
+# One Bit Off
 
 The generated deployment repository for [hassant.github.io](https://hassant.github.io).
 
-I write about AI agents, software engineering, cloud architecture, security, governance, and the lessons that usually arrive after something looked finished.
+I write about experiments with AI agents, testing and developer tools. [Browse the archive](https://hassant.github.io/archive).
 
-> The views and opinions expressed here are my own. They do not represent those of my current or former employers, clients, partners, or affiliated organizations.
+> The views and opinions expressed here are my own. They do not represent those of my current or former employers, clients, partners, or affiliated organisations.
 
 ## About this repository
 
