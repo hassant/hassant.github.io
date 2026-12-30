@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="36 38 184 184" role="img" aria-labelledby="title">
   <title id="title">One Bit Off</title>
-  <rect width="256" height="256" fill="#102322"/>
-  <path fill="#FFD082" fill-rule="evenodd" d="
-    M156 60 C130 57 100 57 70 62 Q46 66 42 90
-    C38 114 38 150 42 174 Q46 198 70 202
-    C100 207 142 207 172 202 Q196 198 200 174
-    C204 150 204 128 200 104 H156 Z
-    M74 148 C72 136 72 126 74 110 Q76 94 92 92 C108 90 128 90 144 92 Z
-    M168 116 C170 128 170 138 168 154 Q166 170 150 172 C134 174 114 174 98 172 Z"/>
-  <rect x="168" y="48" width="44" height="44" fill="#FF6752"/>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #zeros {fill: #ffd082}
+      #one {fill: #ff6752}
+    }
+  </style>
+  <g id="zeros" fill="#a45d00" fill-rule="evenodd">
+    <path id="zero" d="M72 40H93Q118 40 118 67V92Q118 119 93 119H72Q47 119 47 92V67Q47 40 72 40ZM78 61Q69 61 69 71V88Q69 98 78 98H87Q96 98 96 88V71Q96 61 87 61Z"/>
+    <use href="#zero" x="86"/>
+    <use href="#zero" y="92"/>
+  </g>
+  <path id="one" fill="#bc3f29" d="M170 143H194V199H211V220H149V199H170V170L153 178L145 159Z"/>
 </svg>
