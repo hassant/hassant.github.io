@@ -1,0 +1,51 @@
+AmpBull Source-Available License 1.0
+
+Copyright (c) 2026 Hassan Tariq. All rights reserved except as stated below.
+
+1. Scope
+
+This license covers the AmpBull source code, app, helper, scripts, documentation,
+artwork and other materials in this repository, including copies and modified
+versions (the "Software"). It does not grant rights in third-party materials.
+
+2. What you may do
+
+You may read, download, copy, build, install, run and privately modify the
+Software for your own personal use or for your organization's internal use,
+including internal business use. You may make the copies needed for that use
+and backup. Keep this license and copyright notice with those copies.
+
+You may link to the official repository and releases. You may exercise the
+rights GitHub's Terms of Service give users of a public repository, including
+viewing and forking on GitHub. You may push changes to a GitHub fork to propose
+them to the official AmpBull repository. Beyond the rights GitHub's terms give,
+a fork does not permit you to publish builds, installers or releases, or to
+provide copies elsewhere.
+
+3. What requires prior written permission
+
+Except as expressly permitted above or required by applicable law, you must
+obtain prior written permission from Hassan Tariq to:
+
+- sell, rent or sublicense the Software, or otherwise offer it to others for a fee;
+- publish, distribute, share, mirror or otherwise provide copies to anyone
+  other than yourself or your organization, even free of charge; or
+- bundle the Software with another product, or provide it as a service, for
+  anyone other than yourself or your organization.
+
+These restrictions apply to source and compiled forms, installers, disk images,
+repackaged copies and modified versions. No permission is granted to imply
+endorsement or to use the AmpBull name or artwork to brand another product.
+Rights not expressly granted are reserved.
+
+To request permission, contact the maintainer through the official repository:
+https://github.com/hassant/ampbull. A request is not authorization.
+
+4. Warranty and liability
+
+The Software is provided "as is", without warranty of any kind, express or
+implied, including warranties of merchantability, fitness for a particular
+purpose and non-infringement. To the extent permitted by law, the authors and
+copyright holders are not liable for any claim, damages or other liability
+arising from the Software or its use. Nothing in this license excludes rights
+or remedies that cannot lawfully be excluded.
